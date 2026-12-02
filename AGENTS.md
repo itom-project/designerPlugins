@@ -47,7 +47,8 @@ from Python:
 
 ## Build
 
-Built as part of `itomProject` with `BUILD_ITOM_DESIGNERPLUGINS=ON`:
+Built as part of `itomProject` with `BUILD_ITOM_DESIGNERPLUGINS=ON` (default: `OFF`, so it
+must be set explicitly).
 
 Never edit files inside the CMake binary directory or generated `moc_*`/`ui_*`/`qrc_*`
 files.
