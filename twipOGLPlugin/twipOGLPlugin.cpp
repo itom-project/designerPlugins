@@ -93,7 +93,7 @@ QString TwipOGLPlugin::group() const
 
 QIcon TwipOGLPlugin::icon() const
 {
-    return QIcon(":/twipDesignerPlugins/general/icons/topoTwip.png");
+    return QIcon(":/twipDesignerPlugins/general/icons/topoTwip.svg");
 }
 
 QString TwipOGLPlugin::toolTip() const

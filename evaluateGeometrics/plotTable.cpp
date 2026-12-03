@@ -132,7 +132,7 @@ void PlotTable::setPrimitivElement(const int row, const bool update, const int c
             }
             case ito::PrimitiveContainer::tPoint:
             {
-                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/marker.png"));
+                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/marker.svg"));
                 QDoubleSpinBox* x0 = new QDoubleSpinBox(m_geometrics);
                 x0->setPrefix("x = ");
                 x0->setStatusTip("position");
@@ -165,7 +165,7 @@ void PlotTable::setPrimitivElement(const int row, const bool update, const int c
             }
             case ito::PrimitiveContainer::tLine:
             {
-                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/pntline.png"));
+                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/pntline.svg"));
                 QDoubleSpinBox* x0 = new QDoubleSpinBox(m_geometrics);
                 x0->setPrefix("x = ");
                 x0->setStatusTip("1. point");
@@ -278,7 +278,7 @@ void PlotTable::setPrimitivElement(const int row, const bool update, const int c
 
             case ito::PrimitiveContainer::tCircle:
             {
-                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/circle.png"));
+                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/circle.svg"));
                 QDoubleSpinBox* x0 = new QDoubleSpinBox(m_geometrics);
                 x0->setPrefix("x = ");
                 x0->setStatusTip("center position");
@@ -322,7 +322,7 @@ void PlotTable::setPrimitivElement(const int row, const bool update, const int c
 
             case ito::PrimitiveContainer::tRetangle:
             {
-                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/rectangle.png"));
+                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/rectangle.svg"));
                 QDoubleSpinBox* x0 = new QDoubleSpinBox(m_geometrics);
                 x0->setPrefix("x = ");
                 x0->setStatusTip("first edge");
@@ -392,7 +392,7 @@ void PlotTable::setPrimitivElement(const int row, const bool update, const int c
 
             case ito::PrimitiveContainer::tSquare:
             {
-                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/square.png"));
+                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/square.svg"));
                 QDoubleSpinBox* x0 = new QDoubleSpinBox(m_geometrics);
                 x0->setPrefix("x = ");
                 x0->setStatusTip("center position");
@@ -444,7 +444,7 @@ void PlotTable::setPrimitivElement(const int row, const bool update, const int c
 
             case ito::PrimitiveContainer::tPolygon:
             {
-                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/polygon.png"));
+                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/polygon.svg"));
                 QDoubleSpinBox* x0 = new QDoubleSpinBox(m_geometrics);
                 x0->setPrefix("x = ");
                 x0->setStatusTip("1. point");

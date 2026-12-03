@@ -84,7 +84,7 @@ QString Itom2dQwtPlotPlugin::group() const
 
 QIcon Itom2dQwtPlotPlugin::icon() const
 {
-    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.png");
+    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.svg");
 }
 
 QString Itom2dQwtPlotPlugin::toolTip() const

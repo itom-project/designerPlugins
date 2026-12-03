@@ -92,12 +92,12 @@ ItomIsoGLWidget::ItomIsoGLWidget(const QString &itomSettingsFile, const ito::Par
     //m_pContent->setFocus();
 
     //m_actHome
-    m_actHome = new QAction(QIcon(":/itomDesignerPlugins/general/icons/home.png"), tr("Home"), this);
+    m_actHome = new QAction(QIcon(":/itomDesignerPlugins/general/icons/home.svg"), tr("Home"), this);
     m_actHome->setObjectName("actHome");
     m_actHome->setToolTip(tr("Reset original view"));
 
     //m_actSave
-    m_actSave = new QAction(QIcon(":/itomDesignerPlugins/general/icons/filesave.png"), tr("Save..."), this);
+    m_actSave = new QAction(QIcon(":/itomDesignerPlugins/general/icons/filesave.svg"), tr("Save..."), this);
     m_actSave->setObjectName("actSave");
     m_actSave->setToolTip(tr("Export current view..."));
     m_actSave->setVisible(true);
@@ -127,41 +127,41 @@ ItomIsoGLWidget::ItomIsoGLWidget(const QString &itomSettingsFile, const ito::Par
     */
     //m_actMarker
     /*
-    m_actMarker = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/marker.png"), tr("marker"), this);
+    m_actMarker = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/marker.svg"), tr("marker"), this);
     m_actMarker->setObjectName("actionMarker");
     m_actMarker->setCheckable(true);
     m_actMarker->setChecked(false);
     */
     //m_actLineCut
     /*
-    m_actLineCut = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/pntline.png"), tr("Linecut"), this);
+    m_actLineCut = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/pntline.svg"), tr("Linecut"), this);
     m_actLineCut->setCheckable(true);
     m_actLineCut->setObjectName("LineCut");
     m_actLineCut->setToolTip(tr("Show a in plane line cut"));
     */
     //m_actPalette
-    m_actPalette = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/colorPalette.png"), tr("Palette"), this);
+    m_actPalette = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/colorPalette.svg"), tr("Palette"), this);
     m_actPalette->setObjectName("TogglePalette");
     m_actPalette->setToolTip(tr("Switch between color palettes"));
 
     //m_actToggleColorBar
-    m_actToggleColorBar = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/colorbar.png"), tr("Show Colorbar"), this);
+    m_actToggleColorBar = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/colorbar.svg"), tr("Show Colorbar"), this);
     m_actToggleColorBar->setObjectName("ShowColorBar");
     m_actToggleColorBar->setToolTip(tr("Toggle visibility of the color bar on right canvas side"));
 
     //m_actChangeBGColor
-    m_actChangeBGColor = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/blkorwht.png"), tr("Change Background Color"), this);
+    m_actChangeBGColor = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/blkorwht.svg"), tr("Change Background Color"), this);
     m_actChangeBGColor->setObjectName("Change Background Color");
     m_actChangeBGColor->setToolTip(tr("Switch between the different background colors"));
 
     //m_toggleIllumination
-    m_toggleIllumination = new QAction(QIcon(":/itomIsoGLFigurePlugin/icons/LightOff.png"), tr("Enable Illumination"), this);
+    m_toggleIllumination = new QAction(QIcon(":/itomIsoGLFigurePlugin/icons/LightOff.svg"), tr("Enable Illumination"), this);
     m_toggleIllumination->setCheckable(true);
     m_toggleIllumination->setObjectName("Enable illumination rendering");
     m_toggleIllumination->setToolTip(tr("Enable illumination rendering"));
 
     //m_toggleIlluminationRotation
-    m_toggleIlluminationRotation = new QAction(QIcon(":/itomIsoGLFigurePlugin/icons/LightDir.png"), tr("Change illumination direction"), this);
+    m_toggleIlluminationRotation = new QAction(QIcon(":/itomIsoGLFigurePlugin/icons/LightDir.svg"), tr("Change illumination direction"), this);
     m_toggleIlluminationRotation->setCheckable(true);
     m_toggleIlluminationRotation->setObjectName("Change illumination direction");
     m_toggleIlluminationRotation->setToolTip(tr("Change illumination direction"));
@@ -174,7 +174,7 @@ ItomIsoGLWidget::ItomIsoGLWidget(const QString &itomSettingsFile, const ito::Par
     m_mnuTringModeSwitch->addAction(tr("JoeMode"));
     m_actTringModeSwitch->setMenu(m_mnuTringModeSwitch);
 
-    m_toggleInfoText = new QAction(QIcon(":/itomIsoGLFigurePlugin/icons/info.png"), tr("Show Infotext"), this);
+    m_toggleInfoText = new QAction(QIcon(":/itomIsoGLFigurePlugin/icons/info.svg"), tr("Show Infotext"), this);
     m_toggleInfoText->setCheckable(true);
     m_toggleInfoText->setObjectName("Show Infotext");
     m_toggleInfoText->setToolTip(tr("Show Infotext"));
@@ -202,7 +202,7 @@ ItomIsoGLWidget::ItomIsoGLWidget(const QString &itomSettingsFile, const ito::Par
     m_actBack->setToolTip(tr("Back to previous plane"));
     */
     //m_actCmplxSwitch
-    m_actCmplxSwitch = new QAction(QIcon(":/itomDesignerPlugins/complex/icons/ImRe.png"), tr("Switch Imag, Real, Abs, Pha"), this);
+    m_actCmplxSwitch = new QAction(QIcon(":/itomDesignerPlugins/complex/icons/ImRe.svg"), tr("Switch Imag, Real, Abs, Pha"), this);
     m_mnuCmplxSwitch = new QMenu(tr("Complex Switch"), this);
     m_mnuCmplxSwitch->addAction(tr("Imag"));
     m_mnuCmplxSwitch->addAction(tr("Real"));
@@ -639,12 +639,12 @@ void ItomIsoGLWidget::mnutoggleIllumination(const bool checked)
     m_toggleIlluminationRotation->setEnabled(checked);
     if (!checked)
     {
-        m_toggleIllumination->setIcon(QIcon(":/itomIsoGLFigurePlugin/icons/LightOff.png"));
+        m_toggleIllumination->setIcon(QIcon(":/itomIsoGLFigurePlugin/icons/LightOff.svg"));
         m_toggleIlluminationRotation->setChecked(false);
     }
     else
     {
-        m_toggleIllumination->setIcon(QIcon(":/itomIsoGLFigurePlugin/icons/LightOn.png"));
+        m_toggleIllumination->setIcon(QIcon(":/itomIsoGLFigurePlugin/icons/LightOn.svg"));
     }
 }
 
@@ -668,22 +668,22 @@ void ItomIsoGLWidget::mnuCmplxSwitch(QAction *action)
         if (action->text() == QString("Imag"))
         {
             ((plotGLWidget*)m_pContent)->setCmplxMode(0);
-            m_actCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReImag.png"));
+            m_actCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReImag.svg"));
         }
         else if (action->text() == QString("Real"))
         {
             ((plotGLWidget*)m_pContent)->setCmplxMode(1);
-            m_actCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReReal.png"));
+            m_actCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReReal.svg"));
         }
         else if (action->text() == QString("Pha"))
         {
             ((plotGLWidget*)m_pContent)->setCmplxMode(2);
-            m_actCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImRePhase.png"));
+            m_actCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImRePhase.svg"));
         }
         else
         {
             ((plotGLWidget*)m_pContent)->setCmplxMode(3);
-            m_actCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReAbs.png"));
+            m_actCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReAbs.svg"));
         }
         ((plotGLWidget*)m_pContent)->refreshPlot(NULL);
     }

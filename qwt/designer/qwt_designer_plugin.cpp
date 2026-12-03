@@ -78,7 +78,7 @@ namespace
         {
             m_name = "QwtPlot";
             m_include = "qwt_plot.h";
-            m_icon = QPixmap( ":/pixmaps/qwtplot.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtplot.svg" );
             m_domXml =
                 "<widget class=\"QwtPlot\" name=\"qwtPlot\">\n"
                 " <property name=\"geometry\">\n"
@@ -112,7 +112,7 @@ namespace
         {
             m_name = "QwtPolarPlot";
             m_include = "qwt_polar_plot.h";
-            m_icon = QPixmap( ":/pixmaps/qwt_polar_plot.png" );
+            m_icon = QPixmap( ":/pixmaps/qwt_polar_plot.svg" );
             m_domXml =
                 "<widget class=\"QwtPolarPlot\" name=\"qwtPolarPlot\">\n"
                 " <property name=\"geometry\">\n"
@@ -146,7 +146,7 @@ namespace
         {
             m_name = "QwtAnalogClock";
             m_include = "qwt_analog_clock.h";
-            m_icon = QPixmap( ":/pixmaps/qwtanalogclock.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtanalogclock.svg" );
             m_domXml =
                 "<widget class=\"QwtAnalogClock\" name=\"AnalogClock\">\n"
                 " <property name=\"geometry\">\n"
@@ -183,7 +183,7 @@ namespace
         {
             m_name = "QwtCompass";
             m_include = "qwt_compass.h";
-            m_icon = QPixmap( ":/pixmaps/qwtcompass.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtcompass.svg" );
             m_domXml =
                 "<widget class=\"QwtCompass\" name=\"Compass\">\n"
                 " <property name=\"geometry\">\n"
@@ -227,7 +227,7 @@ namespace
         {
             m_name = "QwtCounter";
             m_include = "qwt_counter.h";
-            m_icon = QPixmap( ":/pixmaps/qwtcounter.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtcounter.svg" );
             m_domXml =
                 "<widget class=\"QwtCounter\" name=\"Counter\">\n"
                 "</widget>\n";
@@ -253,7 +253,7 @@ namespace
         {
             m_name = "QwtDial";
             m_include = "qwt_dial.h";
-            m_icon = QPixmap( ":/pixmaps/qwtdial.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtdial.svg" );
             m_domXml =
                 "<widget class=\"QwtDial\" name=\"Dial\">\n"
                 " <property name=\"geometry\">\n"
@@ -296,7 +296,7 @@ namespace
         {
             m_name = "QwtKnob";
             m_include = "qwt_knob.h";
-            m_icon = QPixmap( ":/pixmaps/qwtknob.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtknob.svg" );
             m_domXml =
                 "<widget class=\"QwtKnob\" name=\"Knob\">\n"
                 " <property name=\"geometry\">\n"
@@ -330,7 +330,7 @@ namespace
         {
             m_name = "QwtScaleWidget";
             m_include = "qwt_scale_widget.h";
-            m_icon = QPixmap( ":/pixmaps/qwtscale.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtscale.svg" );
             m_domXml =
                 "<widget class=\"QwtScaleWidget\" name=\"ScaleWidget\">\n"
                 " <property name=\"geometry\">\n"
@@ -364,7 +364,7 @@ namespace
         {
             m_name = "QwtSlider";
             m_include = "qwt_slider.h";
-            m_icon = QPixmap( ":/pixmaps/qwtslider.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtslider.svg" );
             m_domXml =
                 "<widget class=\"QwtSlider\" name=\"Slider\">\n"
                 " <property name=\"geometry\">\n"
@@ -397,7 +397,7 @@ namespace
             m_name = "QwtTextLabel";
             m_include = "qwt_text_label.h";
 
-            m_icon = QPixmap( ":/pixmaps/qwtwidget.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtwidget.svg" );
             m_domXml =
                 "<widget class=\"QwtTextLabel\" name=\"TextLabel\">\n"
                 " <property name=\"geometry\">\n"
@@ -429,7 +429,7 @@ namespace
         {
             m_name = "QwtThermo";
             m_include = "qwt_thermo.h";
-            m_icon = QPixmap( ":/pixmaps/qwtthermo.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtthermo.svg" );
             m_domXml =
                 "<widget class=\"QwtThermo\" name=\"Thermo\">\n"
                 " <property name=\"geometry\">\n"
@@ -463,7 +463,7 @@ namespace
         {
             m_name = "QwtWheel";
             m_include = "qwt_wheel.h";
-            m_icon = QPixmap( ":/pixmaps/qwtwheel.png" );
+            m_icon = QPixmap( ":/pixmaps/qwtwheel.svg" );
             m_domXml =
                 "<widget class=\"QwtWheel\" name=\"Wheel\">\n"
                 "</widget>\n";

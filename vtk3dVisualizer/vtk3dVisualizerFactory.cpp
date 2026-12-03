@@ -92,7 +92,7 @@ QString Vtk3DVisualizerFactory::group() const
 //---------------------------------------------------------------------------------------------------------------
 QIcon Vtk3DVisualizerFactory::icon() const
 {
-    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.png");
+    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.svg");
 }
 
 //---------------------------------------------------------------------------------------------------------------

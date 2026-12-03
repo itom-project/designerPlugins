@@ -770,87 +770,87 @@ void PlotCanvas::setButtonStyle(int style)
 
     if (style == ItomQwtDObjFigure::StyleBright)
     {
-        m_pActScaleSettings->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/autoscal.png"));
-        m_pActColorPalette->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorPalette.png"));
-        m_pActCntrMarker->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/markerCntr.png"));
-        m_pActStackCut->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/zStack.png"));
-        m_pActLineCut->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/pntline.png"));
-        m_pActVolumeCut->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/volumeCut.png"));
-        m_pActToggleColorBar->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorbar.png"));
-        m_pActValuePicker->setIcon(QIcon(":/itomDesignerPlugins/general/icons/crosshairs.png"));
+        m_pActScaleSettings->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/autoscal.svg"));
+        m_pActColorPalette->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorPalette.svg"));
+        m_pActCntrMarker->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/markerCntr.svg"));
+        m_pActStackCut->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/zStack.svg"));
+        m_pActLineCut->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/pntline.svg"));
+        m_pActVolumeCut->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/volumeCut.svg"));
+        m_pActToggleColorBar->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorbar.svg"));
+        m_pActValuePicker->setIcon(QIcon(":/itomDesignerPlugins/general/icons/crosshairs.svg"));
 
         QList<QAction*> dataChannels = m_pMnuDataChannel->actions();
-        dataChannels[0]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelAuto.png"));
-        dataChannels[1]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelRgba.png"));
-        dataChannels[2]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelGray.png"));
-        dataChannels[3]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelRed.png"));
-        dataChannels[4]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelGreen.png"));
-        dataChannels[5]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelBlue.png"));
-        dataChannels[6]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelAlpha.png"));
+        dataChannels[0]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelAuto.svg"));
+        dataChannels[1]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelRgba.svg"));
+        dataChannels[2]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelGray.svg"));
+        dataChannels[3]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelRed.svg"));
+        dataChannels[4]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelGreen.svg"));
+        dataChannels[5]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelBlue.svg"));
+        dataChannels[6]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelAlpha.svg"));
         m_pActDataChannel->setIcon(m_pMnuDataChannel->defaultAction()->icon());
 
 
         int cmplxIdx = m_pMnuCmplxSwitch->defaultAction()->data().toInt();
         if (cmplxIdx == ItomQwtPlotEnums::CmplxImag)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReImag.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReImag.svg"));
         }
         else if (cmplxIdx == ItomQwtPlotEnums::CmplxReal)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReReal.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReReal.svg"));
         }
         else if (cmplxIdx == ItomQwtPlotEnums::CmplxArg)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImRePhase.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImRePhase.svg"));
         }
         else
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReAbs.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReAbs.svg"));
         }
 
-        m_pActGrid->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/grid.png"));
+        m_pActGrid->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/grid.svg"));
     }
     else
     {
-        m_pActScaleSettings->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/autoscal_lt.png"));
-        m_pActColorPalette->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/colorPalette_lt.png"));
-        m_pActCntrMarker->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/markerCntr_lt.png"));
-        m_pActStackCut->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/zStack_lt.png"));
-        m_pActLineCut->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/pntline_lt.png"));
-        m_pActVolumeCut->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/volumeCut_lt.png"));
-        m_pActToggleColorBar->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/colorbar_lt.png"));
-        m_pActValuePicker->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/marker_lt.png"));
-        m_pActDataChannel->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/rgba_lt.png"));
+        m_pActScaleSettings->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/autoscal_lt.svg"));
+        m_pActColorPalette->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/colorPalette_lt.svg"));
+        m_pActCntrMarker->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/markerCntr_lt.svg"));
+        m_pActStackCut->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/zStack_lt.svg"));
+        m_pActLineCut->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/pntline_lt.svg"));
+        m_pActVolumeCut->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/volumeCut_lt.svg"));
+        m_pActToggleColorBar->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/colorbar_lt.svg"));
+        m_pActValuePicker->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/marker_lt.svg"));
+        m_pActDataChannel->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/rgba_lt.svg"));
 
         QList<QAction*> dataChannels = m_pMnuDataChannel->actions();
-        dataChannels[0]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelAuto.png"));
-        dataChannels[1]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelRgba.png"));
-        dataChannels[2]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelGray.png"));
-        dataChannels[3]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelRed.png"));
-        dataChannels[4]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelGreen.png"));
-        dataChannels[5]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelBlue.png"));
-        dataChannels[6]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelAlpha.png"));
+        dataChannels[0]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelAuto.svg"));
+        dataChannels[1]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelRgba.svg"));
+        dataChannels[2]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelGray.svg"));
+        dataChannels[3]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelRed.svg"));
+        dataChannels[4]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelGreen.svg"));
+        dataChannels[5]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelBlue.svg"));
+        dataChannels[6]->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/colorChannelAlpha.svg"));
         m_pActDataChannel->setIcon(m_pMnuDataChannel->defaultAction()->icon());
 
         int cmplxIdx = m_pMnuCmplxSwitch->defaultAction()->data().toInt();
         if (cmplxIdx == ItomQwtPlotEnums::CmplxImag)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReImag_lt.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReImag_lt.svg"));
         }
         else if (cmplxIdx == ItomQwtPlotEnums::CmplxReal)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReReal_lt.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReReal_lt.svg"));
         }
         else if (cmplxIdx == ItomQwtPlotEnums::CmplxArg)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImRePhase_lt.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImRePhase_lt.svg"));
         }
         else
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReAbs_lt.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReAbs_lt.svg"));
         }
 
-        m_pActGrid->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/grid_lt.png"));
+        m_pActGrid->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/grid_lt.svg"));
     }
 }
 //----------------------------------------------------------------------------------------------------------------------------------

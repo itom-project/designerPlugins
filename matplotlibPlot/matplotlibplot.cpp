@@ -50,37 +50,37 @@ MatplotlibPlot::MatplotlibPlot(const QString &itomSettingsFile, AbstractFigure::
     m_pResetFixedSizeTimer->setSingleShot(true);
     m_pResetFixedSizeTimer->stop();
 
-    m_actHome = new QAction(QIcon(":/itomDesignerPlugins/general/icons/home.png"), tr("Home"), this);
+    m_actHome = new QAction(QIcon(":/itomDesignerPlugins/general/icons/home.svg"), tr("Home"), this);
     m_actHome->setObjectName("actionHome");
     m_actHome->setShortcut(Qt::CTRL + Qt::Key_0);
     m_actHome->setToolTip(tr("Reset original view"));
     m_actHome->setVisible(false);
 
-    m_actForward = new QAction(QIcon(":/itomDesignerPlugins/general/icons/forward.png"), tr("Forward"), this);
+    m_actForward = new QAction(QIcon(":/itomDesignerPlugins/general/icons/forward.svg"), tr("Forward"), this);
     m_actForward->setObjectName("actionForward");
     m_actForward->setToolTip(tr("Forward to next view"));
     m_actForward->setVisible(false);
 
-    m_actBack = new QAction(QIcon(":/itomDesignerPlugins/general/icons/back.png"), tr("Back"), this);
+    m_actBack = new QAction(QIcon(":/itomDesignerPlugins/general/icons/back.svg"), tr("Back"), this);
     m_actBack->setObjectName("actionBack");
     m_actBack->setToolTip(tr("Back to previous view"));
     m_actBack->setVisible(false);
 
-    m_actPan = new QAction(QIcon(":/itomDesignerPlugins/general/icons/move.png"), tr("Move"), this);
+    m_actPan = new QAction(QIcon(":/itomDesignerPlugins/general/icons/move.svg"), tr("Move"), this);
     m_actPan->setObjectName("actionPan");
     m_actPan->setCheckable(true);
     m_actPan->setChecked(false);
     m_actPan->setToolTip(tr("Pan axes with left mouse, zoom with right"));
     m_actPan->setVisible(false);
 
-    m_actZoomToRect = new QAction(QIcon(":/itomDesignerPlugins/general/icons/zoom_to_rect.png"), tr("Zoom to Rectangle"), this);
+    m_actZoomToRect = new QAction(QIcon(":/itomDesignerPlugins/general/icons/zoom_to_rect.svg"), tr("Zoom to Rectangle"), this);
     m_actZoomToRect->setObjectName("actionZoomToRect");
     m_actZoomToRect->setCheckable(true);
     m_actZoomToRect->setChecked(false);
     m_actZoomToRect->setToolTip(tr("Zoom to rectangle"));
     m_actZoomToRect->setVisible(false);
 
-    m_actMarker = new QAction(QIcon(":/itomDesignerPlugins/general/icons/marker.png"), tr("Marker"), this);
+    m_actMarker = new QAction(QIcon(":/itomDesignerPlugins/general/icons/marker.svg"), tr("Marker"), this);
     m_actMarker->setObjectName("actionMarker");
     m_actMarker->setCheckable(true);
     m_actMarker->setChecked(false);
@@ -88,12 +88,12 @@ MatplotlibPlot::MatplotlibPlot(const QString &itomSettingsFile, AbstractFigure::
     m_actMarker->connect(m_actMarker, SIGNAL(toggled(bool)), this, SLOT(mnuMarkerClick(bool)));
     m_actMarker->setVisible(false);
 
-    m_actSubplotConfig = new QAction(QIcon(":/itomDesignerPlugins/general/icons/subplots.png"), tr("Subplot Configuration..."), this);
+    m_actSubplotConfig = new QAction(QIcon(":/itomDesignerPlugins/general/icons/subplots.svg"), tr("Subplot Configuration..."), this);
     m_actSubplotConfig->setObjectName("actionSubplotConfig");
     m_actSubplotConfig->setToolTip(tr("Configure subplots..."));
     m_actSubplotConfig->setVisible(false);
 
-    m_actSave = new QAction(QIcon(":/itomDesignerPlugins/general/icons/filesave.png"), tr("Save..."), this);
+    m_actSave = new QAction(QIcon(":/itomDesignerPlugins/general/icons/filesave.svg"), tr("Save..."), this);
     m_actSave->setShortcut(QKeySequence::Save);
     m_actSave->setObjectName("actionSave");
     m_actSave->setToolTip(tr("Save the figure..."));

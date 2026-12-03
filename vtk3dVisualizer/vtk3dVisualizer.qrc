@@ -1,7 +1,7 @@
 <RCC>
     <qresource prefix="/vtk3dVisualizer">
-        <file>icons/items.png</file>
-        <file>icons/itemsSettings.png</file>
-        <file>icons/settings.png</file>
+        <file>icons/items.svg</file>
+        <file>icons/itemsSettings.svg</file>
+        <file>icons/settings.svg</file>
     </qresource>
 </RCC>

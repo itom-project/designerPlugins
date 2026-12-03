@@ -627,91 +627,91 @@ void Plot1DWidget::setButtonStyle(int style)
 
     if (style == ItomQwtDObjFigure::StyleBright)
     {
-        m_pActScaleSettings->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/autoscal.png"));
-        m_pRescaleParent->setIcon(QIcon(":/itom1DQwtFigurePlugin/icons/parentScale.png"));
-        m_pActForward->setIcon(QIcon(":/itomDesignerPlugins/general/icons/forward.png"));
-        m_pActBack->setIcon(QIcon(":/itomDesignerPlugins/general/icons/back.png"));
-        m_pActPicker->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/picker.png"));
-        m_pActSetPicker->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/picker.png"));
-        m_pActSetPickerMinMaxGlobal->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/picker_min_max.png"));
-        m_pActSetPickerMinMaxLocal->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/picker_min_max_cropped.png"));
-        m_pActDeletePickers->setIcon(QIcon(":/itomDesignerPlugins/general/icons/editDelete.png"));
-        m_pActDataReprAuto->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/xvauto_plot.png"));
-        m_pActDataReprFirstRow->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/xv_plot.png"));
-        m_pActDataReprFirstColumn->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/yv_plot.png"));
-        m_pActDataReprMultiRows->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/xvm_plot.png"));
-        m_pActDataReprMultiCols->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/yvm_plot.png"));
-        m_pActDataReprMultiLayer->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/yxvzm_plot.png"));
-        m_pActRGBA->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGBA_RGB.png"));
-        m_pActGray->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGB_Gray.png"));
-        m_pActRGBL->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGBA_RGB.png"));
-        m_pActRGBAL->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGBA_RGBA.png"));
-        m_pActRGBG->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGB_RGBGray.png"));
+        m_pActScaleSettings->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/autoscal.svg"));
+        m_pRescaleParent->setIcon(QIcon(":/itom1DQwtFigurePlugin/icons/parentScale.svg"));
+        m_pActForward->setIcon(QIcon(":/itomDesignerPlugins/general/icons/forward.svg"));
+        m_pActBack->setIcon(QIcon(":/itomDesignerPlugins/general/icons/back.svg"));
+        m_pActPicker->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/picker.svg"));
+        m_pActSetPicker->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/picker.svg"));
+        m_pActSetPickerMinMaxGlobal->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/picker_min_max.svg"));
+        m_pActSetPickerMinMaxLocal->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/picker_min_max_cropped.svg"));
+        m_pActDeletePickers->setIcon(QIcon(":/itomDesignerPlugins/general/icons/editDelete.svg"));
+        m_pActDataReprAuto->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/xvauto_plot.svg"));
+        m_pActDataReprFirstRow->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/xv_plot.svg"));
+        m_pActDataReprFirstColumn->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/yv_plot.svg"));
+        m_pActDataReprMultiRows->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/xvm_plot.svg"));
+        m_pActDataReprMultiCols->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/yvm_plot.svg"));
+        m_pActDataReprMultiLayer->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/yxvzm_plot.svg"));
+        m_pActRGBA->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGBA_RGB.svg"));
+        m_pActGray->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGB_Gray.svg"));
+        m_pActRGBL->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGBA_RGB.svg"));
+        m_pActRGBAL->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGBA_RGBA.svg"));
+        m_pActRGBG->setIcon(QIcon(":/itomDesignerPlugins/axis/icons/RGB_RGBGray.svg"));
         m_pActRGBSwitch->setIcon(m_pMnuRGBSwitch->defaultAction()->icon());
         m_pActDataReprSwitch->setIcon(m_pMnuDataReprSwitch->defaultAction()->icon());
-        m_pActGrid->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/grid.png"));
+        m_pActGrid->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/grid.svg"));
         int cmplxIdx = m_pMnuCmplxSwitch->defaultAction()->data().toInt();
 
         if (cmplxIdx == ItomQwtPlotEnums::CmplxImag)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReImag.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReImag.svg"));
         }
         else if (cmplxIdx == ItomQwtPlotEnums::CmplxReal)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReReal.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReReal.svg"));
         }
         else if (cmplxIdx == ItomQwtPlotEnums::CmplxArg)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImRePhase.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImRePhase.svg"));
         }
         else
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReAbs.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReAbs.svg"));
         }
     }
     else
     {
-        m_pActScaleSettings->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/autoscal_lt.png"));
-        m_pRescaleParent->setIcon(QIcon(":/itom1DQwtFigurePlugin/icons/parentScale_lt.png"));
-        m_pActForward->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/forward_lt.png"));
-        m_pActBack->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/back_lt.png"));
-        m_pActPicker->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_lt.png"));
-        m_pActSetPicker->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_lt.png"));
-        m_pActSetPickerMinMaxGlobal->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_min_max_lt.png"));
-        m_pActSetPickerMinMaxLocal->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_min_max_cropped_lt.png"));
+        m_pActScaleSettings->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/autoscal_lt.svg"));
+        m_pRescaleParent->setIcon(QIcon(":/itom1DQwtFigurePlugin/icons/parentScale_lt.svg"));
+        m_pActForward->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/forward_lt.svg"));
+        m_pActBack->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/back_lt.svg"));
+        m_pActPicker->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_lt.svg"));
+        m_pActSetPicker->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_lt.svg"));
+        m_pActSetPickerMinMaxGlobal->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_min_max_lt.svg"));
+        m_pActSetPickerMinMaxLocal->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_min_max_cropped_lt.svg"));
         m_pActDeletePickers->setIcon(QIcon(":/itomDesignerPlugins/general/icons/editDelete_lt.png"));
-        m_pActDataReprAuto->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xvauto_plot_lt.png"));
-        m_pActDataReprFirstRow->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xv_plot_lt.png"));
-        m_pActDataReprFirstColumn->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yv_plot_lt.png"));
-        m_pActDataReprMultiRows->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xvm_plot_lt.png"));
+        m_pActDataReprAuto->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xvauto_plot_lt.svg"));
+        m_pActDataReprFirstRow->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xv_plot_lt.svg"));
+        m_pActDataReprFirstColumn->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yv_plot_lt.svg"));
+        m_pActDataReprMultiRows->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xvm_plot_lt.svg"));
         m_pActDataReprMultiCols->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yvm_plot_lt.png"));
-        m_pActDataReprMultiLayer->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yxvzm_plot_lt.png"));
-        m_pActRGBA->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGBA_RGB_lt.png"));
-        m_pActGray->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGB_Gray_lt.png"));
-        m_pActRGBL->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGBA_RGB_lt.png"));
-        m_pActRGBAL->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGBA_RGBA_lt.png"));
-        m_pActRGBG->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGB_RGBGray_lt.png"));
+        m_pActDataReprMultiLayer->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yxvzm_plot_lt.svg"));
+        m_pActRGBA->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGBA_RGB_lt.svg"));
+        m_pActGray->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGB_Gray_lt.svg"));
+        m_pActRGBL->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGBA_RGB_lt.svg"));
+        m_pActRGBAL->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGBA_RGBA_lt.svg"));
+        m_pActRGBG->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGB_RGBGray_lt.svg"));
         m_pActRGBSwitch->setIcon(m_pMnuRGBSwitch->defaultAction()->icon());
         m_pActDataReprSwitch->setIcon(m_pMnuDataReprSwitch->defaultAction()->icon());
-        m_pActGrid->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/grid_lt.png"));
+        m_pActGrid->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/grid_lt.svg"));
 
         int cmplxIdx = m_pMnuCmplxSwitch->defaultAction()->data().toInt();
 
         if (cmplxIdx == ItomQwtPlotEnums::CmplxImag)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReImag_lt.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReImag_lt.svg"));
         }
         else if (cmplxIdx == ItomQwtPlotEnums::CmplxReal)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReReal_lt.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReReal_lt.svg"));
         }
         else if (cmplxIdx == ItomQwtPlotEnums::CmplxArg)
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImRePhase_lt.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImRePhase_lt.svg"));
         }
         else
         {
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReAbs_lt.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex_lt/icons/ImReAbs_lt.svg"));
         }
     }
 }

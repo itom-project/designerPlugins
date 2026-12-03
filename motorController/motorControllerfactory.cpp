@@ -83,7 +83,7 @@ QString MotorControllerFactory::group() const
 //-----------------------------------------------------------------------------------------------
 QIcon MotorControllerFactory::icon() const
 {
-    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.png");
+    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.svg");
 }
 //-----------------------------------------------------------------------------------------------
 QString MotorControllerFactory::toolTip() const

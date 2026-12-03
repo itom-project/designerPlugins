@@ -91,7 +91,7 @@ QString EvaluateGeometricsPlugin::group() const
 //---------------------------------------------------------------------------------------------------------------
 QIcon EvaluateGeometricsPlugin::icon() const
 {
-    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.png");
+    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.svg");
 }
 //---------------------------------------------------------------------------------------------------------------
 QString EvaluateGeometricsPlugin::toolTip() const

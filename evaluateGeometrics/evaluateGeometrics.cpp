@@ -55,7 +55,7 @@ EvaluateGeometricsFigure::EvaluateGeometricsFigure(const QString &itomSettingsFi
     m_pInfo = new InternalInfo();
 
     //m_actSave
-    m_actSave = new QAction(QIcon(":/itomDesignerPlugins/general/icons/filesave.png"), tr("Save..."), this);
+    m_actSave = new QAction(QIcon(":/itomDesignerPlugins/general/icons/filesave.svg"), tr("Save..."), this);
     m_actSave->setObjectName("actSave");
     m_actSave->setToolTip(tr("Export current data as table, tree, xml..."));
     m_mnuSaveSwitch = new QMenu("Save Switch", this);
@@ -67,33 +67,33 @@ EvaluateGeometricsFigure::EvaluateGeometricsFigure(const QString &itomSettingsFi
     connect(m_mnuSaveSwitch, SIGNAL(triggered(QAction *)), this, SLOT(mnuExport(QAction *)));
 
     //m_actScaleSetting
-    m_actSetting = new QAction(QIcon(":/itomDesignerPlugins/general/icons/settings.png"), tr("system settings"), this);
+    m_actSetting = new QAction(QIcon(":/itomDesignerPlugins/general/icons/settings.svg"), tr("system settings"), this);
     m_actSetting->setObjectName("actScaleSetting");
     m_actSetting->setToolTip(tr("Set the ranges and offsets of this view"));
     connect(m_actSetting, SIGNAL(triggered()), this, SLOT(mnuSetting()));
 
     //m_actAddRel
-    m_actAddRel = new QAction(QIcon(":/evaluateGeometrics/icons/addRel.png"), tr("add relation"), this);
+    m_actAddRel = new QAction(QIcon(":/evaluateGeometrics/icons/addRel.svg"), tr("add relation"), this);
     m_actAddRel->setObjectName("actAddRelation");
     m_actAddRel->setToolTip(tr("Add a further relation to this table or fix a defect one."));
     m_actAddRel->setVisible(true);
     connect(m_actAddRel, SIGNAL(triggered()), this, SLOT(mnuAddRelation()));
 
     //m_actRemoveRel
-    m_actRemoveRel = new QAction(QIcon(":/evaluateGeometrics/icons/remRel.png"), tr("remove relation"), this);
+    m_actRemoveRel = new QAction(QIcon(":/evaluateGeometrics/icons/remRel.svg"), tr("remove relation"), this);
     m_actRemoveRel->setObjectName("actRemoveRelation");
     m_actRemoveRel->setToolTip(tr("Remove a relation from the table."));
     m_actRemoveRel->setVisible(true);
     connect(m_actRemoveRel, SIGNAL(triggered()), this, SLOT(mnuDeleteRelation()));
 
     //m_actUpdate
-    m_actUpdate = new QAction(QIcon(":/itomDesignerPlugins/general/icons/upDate.png"), tr("update relation"), this);
+    m_actUpdate = new QAction(QIcon(":/itomDesignerPlugins/general/icons/upDate.svg"), tr("update relation"), this);
     m_actUpdate->setObjectName("actUpdate");
     m_actUpdate->setToolTip(tr("Force update of this table."));
     connect(m_actUpdate, SIGNAL(triggered()), this, SLOT(mnuUpdate()));
 
     //m_actAutoFitCols
-    m_actAutoFitCols = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/autoscal.png"), tr("auto-scale columns"), this);
+    m_actAutoFitCols = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/autoscal.svg"), tr("auto-scale columns"), this);
     m_actAutoFitCols->setObjectName("actAutoFitCols");
     m_actAutoFitCols->setToolTip(tr("Adapts columns to idle width."));
     connect(m_actAutoFitCols, SIGNAL(triggered()), this, SLOT(mnuAutoFitCols()));

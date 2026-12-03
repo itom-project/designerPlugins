@@ -1,12 +1,12 @@
 <RCC>
     <qresource prefix="/evaluateGeometrics">
-        <file>icons/radius.png</file>
-        <file>icons/angle.png</file>
-        <file>icons/distance.png</file>
-        <file>icons/area.png</file>
-        <file>icons/intersec.png</file>
-        <file>icons/length.png</file>
-        <file>icons/addRel.png</file>
-        <file>icons/remRel.png</file>
+        <file>icons/radius.svg</file>
+        <file>icons/angle.svg</file>
+        <file>icons/distance.svg</file>
+        <file>icons/area.svg</file>
+        <file>icons/intersec.svg</file>
+        <file>icons/length.svg</file>
+        <file>icons/addRel.svg</file>
+        <file>icons/remRel.svg</file>
     </qresource>
 </RCC>

@@ -153,77 +153,77 @@ TwipOGLFigure::TwipOGLFigure(const QString &itomSettingsFile, const ito::ParamBa
     QMenu* tempMenu = NULL;
 
     //m_actHome
-    m_pActHome = tempAction = new QAction(QIcon(":/itomDesignerPlugins/general/icons/home.png"), tr("Home"), this);
-    //m_pActHome = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/home.png"), tr("Home"), this);
+    m_pActHome = tempAction = new QAction(QIcon(":/itomDesignerPlugins/general/icons/home.svg"), tr("Home"), this);
+    //m_pActHome = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/home.svg"), tr("Home"), this);
     tempAction->setObjectName("actHome");
     tempAction->setToolTip(tr("Reset original view"));
 
     //m_actHome
-    m_pKeepAspectRatio = tempAction = new QAction(QIcon(":/itomDesignerPlugins/aspect/icons/AspRatio11.png"), tr("Aspect ratio"), this);
-    //m_pActHome = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/home.png"), tr("Home"), this);
+    m_pKeepAspectRatio = tempAction = new QAction(QIcon(":/itomDesignerPlugins/aspect/icons/AspRatio11.svg"), tr("Aspect ratio"), this);
+    //m_pActHome = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/home.svg"), tr("Home"), this);
     tempAction->setObjectName("aspRatio");
     tempAction->setToolTip(tr("Set aspect ratio between x- and y-Axis"));
 
     //m_actSave
-    m_pActSave = tempAction = new QAction(QIcon(":/itomDesignerPlugins/general/icons/filesave.png"), tr("Save..."), this);
-    //m_pActSave = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/ioIcon.png"), tr("Save..."), this);
+    m_pActSave = tempAction = new QAction(QIcon(":/itomDesignerPlugins/general/icons/filesave.svg"), tr("Save..."), this);
+    //m_pActSave = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/ioIcon.svg"), tr("Save..."), this);
     tempAction->setObjectName("actSave");
     tempAction->setToolTip(tr("Export current view..."));
     tempAction->setVisible(true);
 
     //m_actScaleSetting
     m_pActScaleSetting = tempAction = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/autoScale.png"), tr("Scale Settings..."), this);
-    //m_pActScaleSetting = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/rescale.png"), tr("Scale Settings..."), this);
+    //m_pActScaleSetting = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/rescale.svg"), tr("Scale Settings..."), this);
     tempAction->setObjectName("actScaleSetting");
     tempAction->setToolTip(tr("Set the ranges and offsets oif this view"));
 
     //m_actScaleSetting
-    m_pActReduceZAmpl = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/lowZScale.png"), tr("reduce Z-Amplication..."), this);
+    m_pActReduceZAmpl = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/lowZScale.svg"), tr("reduce Z-Amplication..."), this);
     //m_pActScaleSetting = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/zScale.png"), tr("Scale Settings..."), this);
     tempAction->setObjectName("actReduceZAmpl");
     tempAction->setToolTip(tr("Reduce the current z amplication factor."));
 
     //m_actScaleSetting
-    m_pActRiseZAmpl = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/highZScale.png"), tr("rise Z-Amplication..."), this);
+    m_pActRiseZAmpl = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/highZScale.svg"), tr("rise Z-Amplication..."), this);
     //m_pActScaleSetting = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/zScale.png"), tr("Scale Settings..."), this);
     tempAction->setObjectName("actRiseZAmpl");
     tempAction->setToolTip(tr("Increase the current z amplication factor."));
 
     //m_actPalette
-    m_pActPalette = tempAction = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/colorPalette.png"), tr("Palette"), this);
-    //m_pActPalette = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/changeColor.png"), tr("Palette"), this);
+    m_pActPalette = tempAction = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/colorPalette.svg"), tr("Palette"), this);
+    //m_pActPalette = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/changeColor.svg"), tr("Palette"), this);
     tempAction->setObjectName("TogglePalette");
     tempAction->setToolTip(tr("Switch between color palettes"));
 
     //m_actToggleColorBar
-    m_pActToggleColorBar = tempAction = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/colorbar.png"), tr("Show Colorbar"), this);
-    //m_pActToggleColorBar = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/colorBar.png"), tr("Show Colorbar"), this);
+    m_pActToggleColorBar = tempAction = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/colorbar.svg"), tr("Show Colorbar"), this);
+    //m_pActToggleColorBar = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/colorBar.svg"), tr("Show Colorbar"), this);
     tempAction->setObjectName("ShowColorBar");
     tempAction->setToolTip(tr("Toggle visibility of the color bar on right canvas side"));
 
     //m_pActLegendIcon
-    m_pActLegendIcon = tempAction = new QAction(QIcon(":/icons/listview.png"), tr("Show legend widget"), this);
-    //m_pActToggleColorBar = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/colorBar.png"), tr("Show Colorbar"), this);
+    m_pActLegendIcon = tempAction = new QAction(QIcon(":/icons/listview.svg"), tr("Show legend widget"), this);
+    //m_pActToggleColorBar = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/colorBar.svg"), tr("Show Colorbar"), this);
     tempAction->setCheckable(true);
     tempAction->setObjectName("ShowLegend");
     tempAction->setToolTip(tr("Toggle visibility of the legend dockwidget"));
 
     //m_actChangeBGColor
-    m_pActChangeBGColor = tempAction = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/blkorwht.png"), tr("Change Background Color"), this);
-    //m_pActChangeBGColor = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/bgColor.png"), tr("Change Background Color"), this);
+    m_pActChangeBGColor = tempAction = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/blkorwht.svg"), tr("Change Background Color"), this);
+    //m_pActChangeBGColor = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/bgColor.svg"), tr("Change Background Color"), this);
     tempAction->setObjectName("Change Background Color");
     tempAction->setToolTip(tr("Switch between the different background colors"));
 
     //m_toggleIllumination
-    m_pToggleIllumination = tempAction = new QAction(QIcon(":/twipOGLFigure/icons/light.png"), tr("Enable Illumination"), this);
-    //m_pToggleIllumination = tempAction = new QAction(QIcon(":/twipOGLFigure/icons/light.png"), tr("Enable Illumination"), this);
+    m_pToggleIllumination = tempAction = new QAction(QIcon(":/twipOGLFigure/icons/light.svg"), tr("Enable Illumination"), this);
+    //m_pToggleIllumination = tempAction = new QAction(QIcon(":/twipOGLFigure/icons/light.svg"), tr("Enable Illumination"), this);
     tempAction->setCheckable(true);
     tempAction->setObjectName("Enable illumination rendering");
     tempAction->setToolTip(tr("Enable illumination rendering"));
 
     //m_toggleIlluminationRotation
-    m_pToggleIlluminationRotation = tempAction = new QAction(QIcon(":/twipOGLFigure/icons/lightDir.png"), tr("Change illumination direction"), this);
-    //m_pToggleIlluminationRotation = tempAction = new QAction(QIcon(":/twipOGLFigure/icons/lightDir.png"), tr("Change illumination direction"), this);
+    m_pToggleIlluminationRotation = tempAction = new QAction(QIcon(":/twipOGLFigure/icons/lightDir.svg"), tr("Change illumination direction"), this);
+    //m_pToggleIlluminationRotation = tempAction = new QAction(QIcon(":/twipOGLFigure/icons/lightDir.svg"), tr("Change illumination direction"), this);
     tempAction->setCheckable(true);
     tempAction->setObjectName("Change illumination direction");
     tempAction->setToolTip(tr("Change illumination direction"));
@@ -239,13 +239,13 @@ TwipOGLFigure::TwipOGLFigure(const QString &itomSettingsFile, const ito::ParamBa
 
     tempAction->setMenu(m_pMnuTringModeSwitch);
 
-    m_pToggleInfoText = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/info.png"), tr("Show Infotext"), this);
-    //m_pToggleInfoText = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/info_or.png"), tr("Show Infotext"), this);
+    m_pToggleInfoText = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/info.svg"), tr("Show Infotext"), this);
+    //m_pToggleInfoText = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/info_or.svg"), tr("Show Infotext"), this);
     tempAction->setCheckable(true);
     tempAction->setObjectName("Show Infotext");
     tempAction->setToolTip(tr("Show Infotext"));
 
-    m_pActTwip = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/twip.png"), tr("About"), this);
+    m_pActTwip = tempAction = new QAction(QIcon(":/twipDesignerPlugins/general/icons/twip.svg"), tr("About"), this);
     tempAction->setCheckable(false);
     tempAction->setObjectName("Show About Dialog");
     tempAction->setToolTip(tr("Show About Dialog"));
@@ -266,7 +266,7 @@ TwipOGLFigure::TwipOGLFigure(const QString &itomSettingsFile, const ito::ParamBa
     connect(m_pOverlaySlider, SIGNAL(valueChanged(int)), this, SLOT(mnuOverlaySliderChanged(int)));
 
     //m_actCmplxSwitch
-    m_pActCmplxSwitch = tempAction = new QAction(QIcon(":/itomDesignerPlugins/complex/icons/ImRe.png"), tr("Switch Imag, Real, Abs, Pha"), this);
+    m_pActCmplxSwitch = tempAction = new QAction(QIcon(":/itomDesignerPlugins/complex/icons/ImRe.svg"), tr("Switch Imag, Real, Abs, Pha"), this);
     m_pMnuCmplxSwitch = tempMenu   =  new QMenu(tr("Complex Switch"));
     tempMenu->addAction(tr("Imag"));
     tempMenu->addAction(tr("Real"));
@@ -277,7 +277,7 @@ TwipOGLFigure::TwipOGLFigure(const QString &itomSettingsFile, const ito::ParamBa
 
     //m_pActProperties
     m_pActProperties = this->getPropertyDockWidget()->toggleViewAction();
-    m_pActProperties->setIcon(QIcon(":/itomDesignerPlugins/general/icons/settings.png"));
+    m_pActProperties->setIcon(QIcon(":/itomDesignerPlugins/general/icons/settings.svg"));
     connect(m_pActProperties, SIGNAL(triggered(bool)), this, SLOT(mnuShowProperties(bool)));
 
     //m_pActLegend
@@ -350,7 +350,7 @@ TwipOGLFigure::TwipOGLFigure(const QString &itomSettingsFile, const ito::ParamBa
     toolbar->addSeparator();
     toolbar->addAction(m_pActCmplxSwitch);
 
-    this->setWindowIcon(QIcon("/twipDesignerPlugins/general/icons/twip.png"));
+    this->setWindowIcon(QIcon("/twipDesignerPlugins/general/icons/twip.svg"));
 
 #if USEWIDGETEVENTS == 0
     m_pEventFilter = NULL;
@@ -775,12 +775,12 @@ void TwipOGLFigure::mnutoggleIllumination(const bool checked)
     m_pToggleIlluminationRotation->setEnabled(checked);
     if (!checked)
     {
-        m_pToggleIllumination->setIcon(QIcon(":/twipOGLFigure/icons/light.png"));
+        m_pToggleIllumination->setIcon(QIcon(":/twipOGLFigure/icons/light.svg"));
         m_pToggleIlluminationRotation->setChecked(false);
     }
     else
     {
-        m_pToggleIllumination->setIcon(QIcon(":/twipOGLFigure/icons/lightOn.png"));
+        m_pToggleIllumination->setIcon(QIcon(":/twipOGLFigure/icons/lightOn.svg"));
     }
 }
 
@@ -793,11 +793,11 @@ void TwipOGLFigure::mnutoggleIlluminationRotation(const bool checked)
     }
     if (!checked)
     {
-        m_pToggleIlluminationRotation->setIcon(QIcon(":/twipOGLFigure/icons/lightDir.png"));
+        m_pToggleIlluminationRotation->setIcon(QIcon(":/twipOGLFigure/icons/lightDir.svg"));
     }
     else
     {
-        m_pToggleIlluminationRotation->setIcon(QIcon(":/twipOGLFigure/icons/lightDirOn.png"));
+        m_pToggleIlluminationRotation->setIcon(QIcon(":/twipOGLFigure/icons/lightDirOn.svg"));
     }
 }
 
@@ -809,22 +809,22 @@ void TwipOGLFigure::mnuCmplxSwitch(QAction *action)
         if (action->text() == QString("Imag"))
         {
             ((InternalData*)m_pvConfigData)->m_cmplxMode = TwipOGLWidget::tImag;
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReImag.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReImag.svg"));
         }
         else if (action->text() == QString("Real"))
         {
             ((InternalData*)m_pvConfigData)->m_cmplxMode = TwipOGLWidget::tReal;
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReReal.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReReal.svg"));
         }
         else if (action->text() == QString("Pha"))
         {
             ((InternalData*)m_pvConfigData)->m_cmplxMode = TwipOGLWidget::tPhase;
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImRePhase.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImRePhase.svg"));
         }
         else
         {
             ((InternalData*)m_pvConfigData)->m_cmplxMode = TwipOGLWidget::tAbs;
-            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReAbs.png"));
+            m_pActCmplxSwitch->setIcon(QIcon(":/itomDesignerPlugins/complex/icons/ImReAbs.svg"));
         }
     }
     if (m_pContent)

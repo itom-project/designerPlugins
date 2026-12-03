@@ -573,101 +573,101 @@ void ItomQwtPlot::setButtonStyle(int style)
 
     if (style == ItomQwtDObjFigure::StyleBright)
     {
-        m_pActSave->setIcon(QIcon(":/itomDesignerPlugins/general/icons/filesave.png"));
-        m_pActPrint->setIcon(QIcon(":/itomDesignerPlugins/general/icons/print.png"));
-        m_pActCopyClipboard->setIcon(QIcon(":/itomDesignerPlugins/general/icons/clipboard.png"));
-        m_pActHome->setIcon(QIcon(":/itomDesignerPlugins/general/icons/home.png"));
-        m_pActPan->setIcon(QIcon(":/itomDesignerPlugins/general/icons/move.png"));
-        m_pActClearShapes->setIcon(QIcon(":/itomDesignerPlugins/general/icons/editDelete.png"));
-        m_pActAspectRatio->setIcon(QIcon(":/itomDesignerPlugins/aspect/icons/AspRatio11.png"));
-        m_pActZoomRedo->setIcon(QIcon(":/itomDesignerPlugins/general/icons/redoZoom.png"));
-        m_pActZoomUndo->setIcon(QIcon(":/itomDesignerPlugins/general/icons/undoZoom.png"));
+        m_pActSave->setIcon(QIcon(":/itomDesignerPlugins/general/icons/filesave.svg"));
+        m_pActPrint->setIcon(QIcon(":/itomDesignerPlugins/general/icons/print.svg"));
+        m_pActCopyClipboard->setIcon(QIcon(":/itomDesignerPlugins/general/icons/clipboard.svg"));
+        m_pActHome->setIcon(QIcon(":/itomDesignerPlugins/general/icons/home.svg"));
+        m_pActPan->setIcon(QIcon(":/itomDesignerPlugins/general/icons/move.svg"));
+        m_pActClearShapes->setIcon(QIcon(":/itomDesignerPlugins/general/icons/editDelete.svg"));
+        m_pActAspectRatio->setIcon(QIcon(":/itomDesignerPlugins/aspect/icons/AspRatio11.svg"));
+        m_pActZoomRedo->setIcon(QIcon(":/itomDesignerPlugins/general/icons/redoZoom.svg"));
+        m_pActZoomUndo->setIcon(QIcon(":/itomDesignerPlugins/general/icons/undoZoom.svg"));
 
         if (m_pActProperties)
         {
-            m_pActProperties->setIcon(QIcon(":/itomDesignerPlugins/general/icons/settings.png"));
+            m_pActProperties->setIcon(QIcon(":/itomDesignerPlugins/general/icons/settings.svg"));
         }
 
         if (m_pActCamParameters)
         {
-            m_pActCamParameters->setIcon(QIcon(":/itomDesignerPlugins/general/icons/camParams.png"));
+            m_pActCamParameters->setIcon(QIcon(":/itomDesignerPlugins/general/icons/camParams.svg"));
         }
 
-        m_pActZoom->setIcon(QIcon(":/itomDesignerPlugins/general/icons/zoom_to_rect.png"));
+        m_pActZoom->setIcon(QIcon(":/itomDesignerPlugins/general/icons/zoom_to_rect.svg"));
         m_pActSendCurrentToWorkspace->setIcon(QIcon(":/plugins/icons/sendToPython.png"));
 
         switch (m_currentShapeType)
         {
             default:
             case ito::Shape::Point:
-                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/point.png"));
+                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/point.svg"));
                 break;
             case ito::Shape::Line:
-                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/pntline.png"));
+                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/pntline.svg"));
                 break;
             case ito::Shape::Rectangle:
-                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/rectangle.png"));
+                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/rectangle.svg"));
                 break;
             case ito::Shape::Ellipse:
-                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/ellipse.png"));
+                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/ellipse.svg"));
                 break;
             case ito::Shape::Circle:
-                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/circle.png"));
+                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/circle.svg"));
                 break;
             case ito::Shape::Square:
-                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/square.png"));
+                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/square.svg"));
                 break;
             case ito::Shape::Polygon:
-                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/polygon.png"));
+                m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot/icons/polygon.svg"));
                 break;
         }
     }
     else
     {
-        m_pActSave->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/filesave_lt.png"));
-        m_pActPrint->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/print_lt.png"));
-        m_pActCopyClipboard->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/clipboard_lt.png"));
-        m_pActHome->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/home_lt.png"));
-        m_pActPan->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/move_lt.png"));
-        m_pActClearShapes->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/editDelete_lt.png"));
-        m_pActAspectRatio->setIcon(QIcon(":/itomDesignerPlugins/aspect_lt/icons/AspRatio11_lt.png"));
+        m_pActSave->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/filesave_lt.svg"));
+        m_pActPrint->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/print_lt.svg"));
+        m_pActCopyClipboard->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/clipboard_lt.svg"));
+        m_pActHome->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/home_lt.svg"));
+        m_pActPan->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/move_lt.svg"));
+        m_pActClearShapes->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/editDelete_lt.svg"));
+        m_pActAspectRatio->setIcon(QIcon(":/itomDesignerPlugins/aspect_lt/icons/AspRatio11_lt.svg"));
 
         if (m_pActProperties)
         {
-            m_pActProperties->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/settings_lt.png"));
+            m_pActProperties->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/settings_lt.svg"));
         }
 
         if (m_pActCamParameters)
         {
-            m_pActCamParameters->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/camParams_lt.png"));
+            m_pActCamParameters->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/camParams_lt.svg"));
         }
 
-        m_pActZoom->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/zoom_to_rect_lt.png"));
+        m_pActZoom->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/zoom_to_rect_lt.svg"));
         m_pActSendCurrentToWorkspace->setIcon(QIcon(":/plugins/icons/sendToPython_lt.png"));
 
         switch (m_currentShapeType)
         {
         default:
         case ito::Shape::Point:
-            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/point_lt.png"));
+            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/point_lt.svg"));
             break;
         case ito::Shape::Line:
-            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/pntline_lt.png"));
+            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/pntline_lt.svg"));
             break;
         case ito::Shape::Rectangle:
-            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/rectangle_lt.png"));
+            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/rectangle_lt.svg"));
             break;
         case ito::Shape::Ellipse:
-            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/ellipse_lt.png"));
+            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/ellipse_lt.svg"));
             break;
         case ito::Shape::Circle:
-            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/circle_lt.png"));
+            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/circle_lt.svg"));
             break;
         case ito::Shape::Square:
-            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/square_lt.png"));
+            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/square_lt.svg"));
             break;
         case ito::Shape::Polygon:
-            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/polygon_lt.png"));
+            m_pActShapeType->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/polygon_lt.svg"));
             break;
         }
     }
@@ -960,43 +960,43 @@ void ItomQwtPlot::setState(int state)
                 {
                 default:
                 case ito::Shape::Point:
-                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/point.png" : ":/itomDesignerPlugins/plot_lt/icons/point_lt.png"));
+                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/point.svg" : ":/itomDesignerPlugins/plot_lt/icons/point_lt.svg"));
                     m_numShapesToPick = std::max(m_numShapesToPick, -1);
                     startOrStopDrawGeometricShape(true);
                     break;
 
                 case ito::Shape::Line:
-                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/pntline.png" : ":/itomDesignerPlugins/plot_lt/icons/pntline_lt.png"));
+                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/pntline.svg" : ":/itomDesignerPlugins/plot_lt/icons/pntline_lt.svg"));
                     m_numShapesToPick = std::max(m_numShapesToPick, -1);
                     startOrStopDrawGeometricShape(true);
                     break;
 
                 case ito::Shape::Rectangle:
-                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/rectangle.png" : ":/itomDesignerPlugins/plot_lt/icons/rectangle_lt.png"));
+                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/rectangle.svg" : ":/itomDesignerPlugins/plot_lt/icons/rectangle_lt.svg"));
                     m_numShapesToPick = std::max(m_numShapesToPick, -1);
                     startOrStopDrawGeometricShape(true);
                     break;
 
                 case ito::Shape::Ellipse:
-                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/ellipse.png" : ":/itomDesignerPlugins/plot_lt/icons/ellipse_lt.png"));
+                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/ellipse.svg" : ":/itomDesignerPlugins/plot_lt/icons/ellipse_lt.svg"));
                     m_numShapesToPick = std::max(m_numShapesToPick, -1);
                     startOrStopDrawGeometricShape(true);
                     break;
 
                 case ito::Shape::Circle:
-                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/circle.png" : ":/itomDesignerPlugins/plot_lt/icons/circle_lt.png"));
+                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/circle.svg" : ":/itomDesignerPlugins/plot_lt/icons/circle_lt.svg"));
                     m_numShapesToPick = std::max(m_numShapesToPick, -1);
                     startOrStopDrawGeometricShape(true);
                     break;
 
                 case ito::Shape::Square:
-                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/square.png" : ":/itomDesignerPlugins/plot_lt/icons/square_lt.png"));
+                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/square.svg" : ":/itomDesignerPlugins/plot_lt/icons/square_lt.svg"));
                     m_numShapesToPick = std::max(m_numShapesToPick, -1);
                     startOrStopDrawGeometricShape(true);
                     break;
 
                 case ito::Shape::Polygon:
-                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/polygon.png" : ":/itomDesignerPlugins/plot_lt/icons/polygon_lt.png"));
+                    m_pActShapeType->setIcon(QIcon(brightStyle ? ":/itomDesignerPlugins/plot/icons/polygon.svg" : ":/itomDesignerPlugins/plot_lt/icons/polygon_lt.svg"));
                     m_numShapesToPick = std::max(m_numShapesToPick, -1);
                     startOrStopDrawGeometricShape(true);
                     break;

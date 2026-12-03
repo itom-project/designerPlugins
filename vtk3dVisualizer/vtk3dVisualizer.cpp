@@ -2555,11 +2555,11 @@ void Vtk3dVisualizer::createActions()
     QAction *a = NULL;
 
     d->actions["propertyDock"] = a = getPropertyDockWidget()->toggleViewAction();
-    a->setIcon(QIcon(":/vtk3dVisualizer/icons/settings.png"));
+    a->setIcon(QIcon(":/vtk3dVisualizer/icons/settings.svg"));
     d->actions["settingsDock"] = a = d->dockSettings->toggleViewAction();
-    a->setIcon(QIcon(":/vtk3dVisualizer/icons/itemsSettings.png"));
+    a->setIcon(QIcon(":/vtk3dVisualizer/icons/itemsSettings.svg"));
     d->actions["itemsDock"] = a = d->dockItems->toggleViewAction();
-    a->setIcon(QIcon(":/vtk3dVisualizer/icons/items.png"));
+    a->setIcon(QIcon(":/vtk3dVisualizer/icons/items.svg"));
 }
 
 //-------------------------------------------------------------------------------------

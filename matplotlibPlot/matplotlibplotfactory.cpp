@@ -95,7 +95,7 @@ QString MatplotlibPlotFactory::group() const
 //----------------------------------------------------------------------------------------------------------------------------------
 QIcon MatplotlibPlotFactory::icon() const
 {
-    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.png");
+    return QIcon(":/itomDesignerPlugins/itom/icons/q_itoM32.svg");
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------

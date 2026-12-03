@@ -108,37 +108,37 @@ void PlotTreeWidget::displayShape(const int row, const bool update, const ito::S
             }
             case ito::Shape::Point:
             {
-                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/marker.png"));
+                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/marker.svg"));
                 break;
             }
             case ito::Shape::Line:
             {
-                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/pntline.png"));
+                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/pntline.svg"));
                 break;
             }
             case ito::Shape::Circle:
             {
-                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/circle.png"));
+                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/circle.svg"));
                 break;
             }
             case ito::Shape::Ellipse:
             {
-                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/ellipse.png"));
+                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/ellipse.svg"));
                 break;
             }
             case ito::Shape::Rectangle:
             {
-                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/rectangle.png"));
+                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/rectangle.svg"));
                 break;
             }
             case ito::Shape::Square:
             {
-                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/square.png"));
+                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/square.svg"));
                 break;
             }
             case ito::Shape::Polygon:
             {
-                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/polygon.png"));
+                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/polygon.svg"));
                 break;
             }
         }
@@ -397,13 +397,13 @@ void PlotTreeWidget::updateRelationShips(const bool fastUpdate)
             switch(m_pData->m_relationsList[rel].type & 0x0FFF)
             {
                 case tRadius:
-                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/radius.png"));
+                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/radius.svg"));
                     m_pData->m_relationsList[rel].myWidget->setText(1, "");
                     m_pData->m_relationsList[rel].myWidget->setBackground(1, QColor(255, 255, 255));
                 break;
 
                 case tAngle:
-                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/angle.png"));
+                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/angle.svg"));
                     if (m_pData->m_relationsList[rel].secondElementIdx < 0)
                     {
                         m_pData->m_relationsList[rel].myWidget->setBackground(
@@ -417,7 +417,7 @@ void PlotTreeWidget::updateRelationShips(const bool fastUpdate)
                 break;
 
                 case tDistance:
-                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/distance.png"));
+                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/distance.svg"));
                     if (m_pData->m_relationsList[rel].secondElementIdx < 0)
                     {
                         m_pData->m_relationsList[rel].myWidget->setBackground(
@@ -432,7 +432,7 @@ void PlotTreeWidget::updateRelationShips(const bool fastUpdate)
 
                 case tIntersection:
                 {
-                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/intersec.png"));
+                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/intersec.svg"));
                     if (m_pData->m_relationsList[rel].secondElementIdx < 0)
                     {
                         m_pData->m_relationsList[rel].myWidget->setBackground(
@@ -448,14 +448,14 @@ void PlotTreeWidget::updateRelationShips(const bool fastUpdate)
 
                 case tLength:
                 {
-                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/length.png"));
+                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/length.svg"));
                     m_pData->m_relationsList[rel].myWidget->setText(1, "");
                     m_pData->m_relationsList[rel].myWidget->setBackground(1, QColor(255, 255, 255));
                 }
                 break;
 
                 case tArea:
-                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/area.png"));
+                    m_pData->m_relationsList[rel].myWidget->setIcon(0, QIcon(":/evaluateGeometrics/icons/area.svg"));
                     m_pData->m_relationsList[rel].myWidget->setText(1, "");
                     m_pData->m_relationsList[rel].myWidget->setBackground(1, QColor(255, 255, 255));
                 break;
