@@ -348,7 +348,7 @@ class plotGLWidget : public QOpenGLWidget
             m_timer.stop();
         }
 
-        inline void toggleObjectInfoText(const bool enabled);
+        void toggleObjectInfoText(const bool enabled);
 
 #ifndef WIN32
         void setColorMap(QString colormap = QString());

@@ -3796,7 +3796,7 @@ void plotGLWidget::setCurrentVisMode(const int mode)
     return;
 }
 //----------------------------------------------------------------------------------------------------------------------------------
-inline void plotGLWidget::toggleObjectInfoText(const bool enabled)
+void plotGLWidget::toggleObjectInfoText(const bool enabled)
 {
     if (enabled)
     {
