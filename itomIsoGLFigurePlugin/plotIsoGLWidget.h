@@ -196,9 +196,7 @@ class plotGLWidget : public QOpenGLWidget
         double m_gamma;
         int m_glVer;
         std::string m_errorDisplMsg;
-        GLuint m_myCharBitmapBuffer = 0; //!< display lists of the font (Windows: wglUseFontBitmaps)
-
-        //! text that OGLTextOut queues on other platforms than Windows, drawn by QPainter
+        //! text that OGLTextOut queues, drawn by QPainter at the end of paintGL
         struct TextItem
         {
             QString text;

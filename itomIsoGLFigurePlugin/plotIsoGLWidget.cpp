@@ -161,7 +161,6 @@ plotGLWidget::plotGLWidget(
     m_timer.setSingleShot(true);
     QObject::connect(&m_timer, SIGNAL(timeout()), this, SLOT(paintTimeout()));
 
-    m_myCharBitmapBuffer = 0;
     int ret = 0;
 
     lighDirAngles[0] = 0.0;
@@ -263,10 +262,6 @@ plotGLWidget::~plotGLWidget()
     if (isValid())
     {
         makeCurrent();
-
-        if (m_myCharBitmapBuffer != 0)
-            glDeleteLists(m_myCharBitmapBuffer, 256);
-
         glDeleteTextures(1, &m_cBarTexture);
 
         doneCurrent();
@@ -613,7 +608,7 @@ void plotGLWidget::paintGL()
         DrawObjectInfo();
     }
 
-    // texts queued by OGLTextOut (all platforms except Windows)
+    // texts queued by OGLTextOut
     paintTextItems();
 
     //    int ret = glGetError();
@@ -3193,18 +3188,18 @@ void plotGLWidget::paintAxisLabelOGL(
 int plotGLWidget::OGLTextOut(
     const char* buffer, double xpos, double ypos, const bool rightAligned, const bool topAligned)
 {
-#ifndef WIN32
-    // The bitmap font display lists are only created on Windows (wglUseFontBitmaps). On the
-    // other platforms, the text is queued and drawn by QPainter at the end of paintGL.
+    // The text is queued and drawn by QPainter at the end of paintGL (paintTextItems).
     // The color is the current GL color, like the raster color of glRasterPos.
     GLfloat color[4];
     glGetFloatv(GL_CURRENT_COLOR, color);
 
+    // UTF-8 (e.g. the micro sign of siPrefix with GCC) or Latin-1 / Windows-1252 (e.g. units
+    // of data objects, or the micro sign with MSVC without /utf-8)
     QStringDecoder decoder(QStringDecoder::Utf8);
     QString text = decoder(QByteArray(buffer));
     if (decoder.hasError())
     {
-        text = QString::fromLatin1(buffer); // e.g. units of data objects in Latin-1
+        text = QString::fromLatin1(buffer);
     }
 
     m_textItems.append(TextItem{
@@ -3216,33 +3211,6 @@ int plotGLWidget::OGLTextOut(
         QColor::fromRgbF(color[0], color[1], color[2]),
         m_textPixelSize});
     return 0;
-#endif
-
-    glPushAttrib(GL_LIST_BIT); // Pushes The Display List Bits
-    glMatrixMode(GL_PROJECTION);
-    glPushMatrix();
-    glLoadIdentity();
-    glMatrixMode(GL_MODELVIEW);
-    glPushMatrix();
-    glLoadIdentity();
-
-    if (rightAligned)
-        xpos -= (1.7 * strlen(buffer) * m_fontsize) / width();
-    if (topAligned)
-        ypos -= (3.0 * m_fontsize) / height();
-
-    glRasterPos2f(xpos, ypos);
-    glListBase(m_myCharBitmapBuffer); // Sets The Base Character to 0
-    glCallLists((GLsizei)strlen(buffer), GL_UNSIGNED_BYTE, buffer); // Draws The Display List Text
-
-    glPopAttrib(); // Pops The Display List Bits
-
-    glPopMatrix();
-    glMatrixMode(GL_PROJECTION);
-    glPopMatrix();
-    glMatrixMode(GL_MODELVIEW);
-
-    return glGetError();
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
@@ -3324,35 +3292,10 @@ void plotGLWidget::paintTextItems()
 
 void plotGLWidget::OGLMakeFont(int size)
 {
-#ifndef WIN32
-    // texts are drawn by QPainter (see OGLTextOut, paintTextItems). The factor approximately
-    // corresponds to the default bitmap font of Windows for the default m_fontsize (10).
+    // texts are drawn by QPainter (see OGLTextOut, paintTextItems) in the font of the widget.
+    // The factor approximately corresponds to the bitmap font (wglUseFontBitmaps) that was
+    // used before on Windows, for the default m_fontsize (10).
     m_textPixelSize = qMax(6, qRound(1.3 * size));
-    return;
-#endif
-
-    QFont oldFont = font();
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 15, 0))
-    QFont myFont("Arial", -size, QFont::Light & QFont::PreferBitmap);
-#else
-    QFont myFont("Arial", -size, QFont::Light & QFont::OpenGLCompatible & QFont::PreferBitmap);
-#endif
-    this->setFont(myFont);
-
-    if (m_myCharBitmapBuffer != 0)
-        glDeleteLists(m_myCharBitmapBuffer, 256);
-    m_myCharBitmapBuffer = glGenLists(256); // Storage For 256 Characters
-#ifdef WIN32
-    // The display lists are created in the current GL context. The device context only
-    // provides the (default GDI) font. QWidget::winId() is not used, since it would turn this
-    // QOpenGLWidget into a native window.
-    HDC hdc = GetDC(NULL);
-    wglUseFontBitmaps(hdc, 0, 255, m_myCharBitmapBuffer); // Builds 256 characters starting at 0
-    ReleaseDC(NULL, hdc);
-#endif
-
-    this->setFont(oldFont);
-    return;
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
