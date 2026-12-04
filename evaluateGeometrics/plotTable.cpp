@@ -225,7 +225,7 @@ void PlotTable::setPrimitivElement(const int row, const bool update, const int c
             }
             case ito::PrimitiveContainer::tElipse:
             {
-                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/elipse.png"));
+                ((QLabel*)(m_geometrics->cellWidget(row, 1)))->setPixmap(QPixmap(":/itomDesignerPlugins/plot/icons/elipse.svg"));
                 QDoubleSpinBox* x0 = new QDoubleSpinBox(m_geometrics);
                 x0->setPrefix("x = ");
                 x0->setStatusTip("center position");

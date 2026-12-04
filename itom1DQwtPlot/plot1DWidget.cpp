@@ -679,7 +679,7 @@ void Plot1DWidget::setButtonStyle(int style)
         m_pActSetPicker->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_lt.svg"));
         m_pActSetPickerMinMaxGlobal->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_min_max_lt.svg"));
         m_pActSetPickerMinMaxLocal->setIcon(QIcon(":/itomDesignerPlugins/plot_lt/icons/picker_min_max_cropped_lt.svg"));
-        m_pActDeletePickers->setIcon(QIcon(":/itomDesignerPlugins/general/icons/editDelete_lt.png"));
+        m_pActDeletePickers->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/editDelete_lt.svg"));
         m_pActDataReprAuto->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xvauto_plot_lt.svg"));
         m_pActDataReprFirstRow->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xv_plot_lt.svg"));
         m_pActDataReprFirstColumn->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yv_plot_lt.svg"));

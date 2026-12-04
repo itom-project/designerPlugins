@@ -41,11 +41,14 @@
         <file>icons/pntline.svg</file>
         <file>icons/volumeCut.svg</file>
         <file>icons/autoscal.svg</file>
+        <file>icons/autoScale.svg</file>
         <file>icons/colorbar.svg</file>
         <file>icons/colorPalette.svg</file>
         <file>icons/marker.svg</file>
         <file>icons/picker.svg</file>
         <file>icons/ellipse.svg</file>
+        <file>icons/elipse.svg</file>
+        <file>icons/notype.svg</file>
         <file>icons/rectangle.svg</file>
         <file>icons/point.svg</file>
         <file>icons/circle.svg</file>

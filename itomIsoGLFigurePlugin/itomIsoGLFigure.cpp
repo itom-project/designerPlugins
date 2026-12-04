@@ -103,13 +103,13 @@ ItomIsoGLWidget::ItomIsoGLWidget(const QString &itomSettingsFile, const ito::Par
     m_actSave->setVisible(true);
 
     //m_actScaleSetting
-    m_actScaleSetting = new QAction(QIcon(":/itomDesignerPlugins/general/icons/autoscal.png"), tr("Scale Settings..."), this);
+    m_actScaleSetting = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/autoscal.svg"), tr("Scale Settings..."), this);
     m_actScaleSetting->setObjectName("actScaleSetting");
     m_actScaleSetting->setToolTip(tr("Set the ranges and offsets oif this view"));
 
     //m_actPan
     /*
-    m_actPan = new QAction(QIcon(":/matplotlibFigure/icons/move.png"), tr("move"), this);
+    m_actPan = new QAction(QIcon(":/itomDesignerPlugins/general/icons/move.svg"), tr("move"), this);
     m_actPan->setObjectName("actionPan");
     m_actPan->setCheckable(true);
     m_actPan->setChecked(false);
@@ -119,7 +119,7 @@ ItomIsoGLWidget::ItomIsoGLWidget(const QString &itomSettingsFile, const ito::Par
 
     //m_actZoomToRect
     /*
-    m_actZoomToRect = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/zoom_to_rect.png"), tr("zoom to rectangle"), this);
+    m_actZoomToRect = new QAction(QIcon(":/itomDesignerPlugins/general/icons/zoom_to_rect.svg"), tr("zoom to rectangle"), this);
     m_actZoomToRect->setObjectName("actionZoomToRect");
     m_actZoomToRect->setCheckable(true);
     m_actZoomToRect->setChecked(false);
@@ -181,7 +181,7 @@ ItomIsoGLWidget::ItomIsoGLWidget(const QString &itomSettingsFile, const ito::Par
 
     //m_actAScan
     /*
-    m_actAScan = new QAction(QIcon(":/plots/icons/itom_icons/1dzdir.png"), tr("Slice in z-direction"), this);
+    m_actAScan = new QAction(QIcon(":/plots/icons/itom_icons/1dzdir.svg"), tr("Slice in z-direction"), this);
     m_actAScan->setObjectName("a-Scan");
     m_actAScan->setToolTip(tr("Show a slice through z-Stack"));
     m_actAScan->setCheckable(true);
@@ -189,14 +189,14 @@ ItomIsoGLWidget::ItomIsoGLWidget(const QString &itomSettingsFile, const ito::Par
     */
     //m_actForward
     /*
-    m_actForward = new QAction(QIcon(":/itom2DQwtFigurePlugin/icons/forward.png"), tr("forward"), this);
+    m_actForward = new QAction(QIcon(":/itomDesignerPlugins/general/icons/forward.svg"), tr("forward"), this);
     m_actForward->setObjectName("actionForward");
     m_actForward->setVisible(false);
     m_actForward->setToolTip(tr("Forward to next plane"));
     */
     //m_actBack
     /*
-    m_actBack = new QAction(QIcon(":/itom2DQwtFigurePlugin/icons/back.png"), tr("back"), this);
+    m_actBack = new QAction(QIcon(":/itomDesignerPlugins/general/icons/back.svg"), tr("back"), this);
     m_actBack->setObjectName("actionBack");
     m_actBack->setVisible(false);
     m_actBack->setToolTip(tr("Back to previous plane"));

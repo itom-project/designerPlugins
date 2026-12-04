@@ -103,7 +103,7 @@ void PlotTreeWidget::displayShape(const int row, const bool update, const ito::S
             default:
             case ito::Shape::Invalid:
             {
-                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/notype.png"));
+                topLevelItem(row)->setIcon(0, QIcon(":/itomDesignerPlugins/plot/icons/notype.svg"));
                 break;
             }
             case ito::Shape::Point:

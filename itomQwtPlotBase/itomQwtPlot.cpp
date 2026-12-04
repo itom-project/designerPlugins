@@ -569,7 +569,7 @@ void ItomQwtPlot::setCanvasColor(const QColor &color)
 //----------------------------------------------------------------------------------------------------------------------------------
 void ItomQwtPlot::setButtonStyle(int style)
 {
-    m_pMenuToolboxes->setIcon(QIcon(":/application/icons/list.png"));
+    m_pMenuToolboxes->setIcon(QIcon(":/application/icons/list.svg"));
 
     if (style == ItomQwtDObjFigure::StyleBright)
     {
@@ -594,7 +594,7 @@ void ItomQwtPlot::setButtonStyle(int style)
         }
 
         m_pActZoom->setIcon(QIcon(":/itomDesignerPlugins/general/icons/zoom_to_rect.svg"));
-        m_pActSendCurrentToWorkspace->setIcon(QIcon(":/plugins/icons/sendToPython.png"));
+        m_pActSendCurrentToWorkspace->setIcon(QIcon(":/plugins/icons/sendToPython.svg"));
 
         switch (m_currentShapeType)
         {
@@ -643,7 +643,7 @@ void ItomQwtPlot::setButtonStyle(int style)
         }
 
         m_pActZoom->setIcon(QIcon(":/itomDesignerPlugins/general_lt/icons/zoom_to_rect_lt.svg"));
-        m_pActSendCurrentToWorkspace->setIcon(QIcon(":/plugins/icons/sendToPython_lt.png"));
+        m_pActSendCurrentToWorkspace->setIcon(QIcon(":/plugins/icons/sendToPython_lt.svg"));
 
         switch (m_currentShapeType)
         {

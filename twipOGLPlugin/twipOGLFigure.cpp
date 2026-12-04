@@ -172,20 +172,18 @@ TwipOGLFigure::TwipOGLFigure(const QString &itomSettingsFile, const ito::ParamBa
     tempAction->setVisible(true);
 
     //m_actScaleSetting
-    m_pActScaleSetting = tempAction = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/autoScale.png"), tr("Scale Settings..."), this);
+    m_pActScaleSetting = tempAction = new QAction(QIcon(":/itomDesignerPlugins/plot/icons/autoScale.svg"), tr("Scale Settings..."), this);
     //m_pActScaleSetting = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/rescale.svg"), tr("Scale Settings..."), this);
     tempAction->setObjectName("actScaleSetting");
     tempAction->setToolTip(tr("Set the ranges and offsets oif this view"));
 
     //m_actScaleSetting
     m_pActReduceZAmpl = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/lowZScale.svg"), tr("reduce Z-Amplication..."), this);
-    //m_pActScaleSetting = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/zScale.png"), tr("Scale Settings..."), this);
     tempAction->setObjectName("actReduceZAmpl");
     tempAction->setToolTip(tr("Reduce the current z amplication factor."));
 
     //m_actScaleSetting
     m_pActRiseZAmpl = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/highZScale.svg"), tr("rise Z-Amplication..."), this);
-    //m_pActScaleSetting = tempAction = new QAction(QIcon(":/twipDesignerPlugins/plot/icons/zScale.png"), tr("Scale Settings..."), this);
     tempAction->setObjectName("actRiseZAmpl");
     tempAction->setToolTip(tr("Increase the current z amplication factor."));
 
