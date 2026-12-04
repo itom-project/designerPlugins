@@ -34,6 +34,10 @@
 #include <qimage.h>
 #include <qmessagebox.h>
 #include <qpixmap.h>
+#include <qopenglcontext.h>
+#include <qopenglfunctions.h>
+#include <qstringconverter.h>
+#include <qfontmetrics.h>
 
 #if (defined __APPLE__)
 #include <OpenGL/gl.h>
@@ -48,8 +52,27 @@
 
 using namespace ito;
 
+//! SI prefix of a power of ten (multiple of 3 from -18 to 18), NULL if there is none
+/*
+    An array of strings instead of indexing the characters of "afpn\u00B5m-kMGTPE": the micro
+    sign is encoded with two bytes in UTF-8 (e.g. by GCC), which shifted all following prefixes.
+*/
+static const char* siPrefix(const int exponent)
+{
+    static const char* prefixes[] = {
+        "a", "f", "p", "n", "\u00B5", "m", "", "k", "M", "G", "T", "P", "E"};
+
+    if (exponent % 3 != 0 || exponent < -18 || exponent > 18)
+    {
+        return NULL;
+    }
+
+    return prefixes[exponent / 3 + 6];
+}
+
+// NULL terminated (paintAxisTicksOGL iterates until NULL)
 const char* dont_scale_units[] = {
-    "frame", "frames", "frm", "frms", "digit", "digits", "Bild", "Bilder", "Wert", "-"};
+    "frame", "frames", "frm", "frms", "digit", "digits", "Bild", "Bilder", "Wert", "-", NULL};
 
 #define GL_PI 3.14159265358979323846
 #define GL_TWO_PI 6.28318530717958647692
@@ -455,6 +478,9 @@ void plotGLWidget::paintGL()
     m_isInit |= IS_RENDERING;
     m_ticklength = (int)(sqrt(winSizeX * winSizeX + winSizeY * winSizeY) * 10.0 / 1000.0);
 
+    m_textItems.clear();
+    restoreGLStateAfterQPainter();
+
     glMatrixMode(GL_MODELVIEW); // select projection matrix
     glLoadIdentity();
 
@@ -586,6 +612,9 @@ void plotGLWidget::paintGL()
     {
         DrawObjectInfo();
     }
+
+    // texts queued by OGLTextOut (all platforms except Windows)
+    paintTextItems();
 
     //    int ret = glGetError();
 
@@ -2878,8 +2907,9 @@ void plotGLWidget::paintAxisTicksOGL(
         }
         else if (!unit.compare("mm"))
         {
-            alreadyScaled = false;
-            al.unitydigit += 3;
+            // the unit already has a prefix (milli): the axis label gets the prefix of
+            // 10^unitydigit mm relative to m, e.g. 10^3 mm -> m, 10^-3 mm -> \u00B5m
+            alreadyScaled = true;
         }
 
         if (al.unitydigit < al.lastdigit && al.unitydigit != std::numeric_limits<int>::min() &&
@@ -2909,18 +2939,21 @@ void plotGLWidget::paintAxisTicksOGL(
                 {
                     label.append(" in ");
 
-                    char sign[2] = {
-                        ("afpn\u00B5m-kMGTPE"[al.unitydigit / 3 + 6]),
-                        0}; // Ermittlung der Masseinheit
-                    label.append(sign);
+                    // Ermittlung der Masseinheit
+                    const char* prefix =
+                        siPrefix(alreadyScaled ? al.unitydigit - 3 : al.unitydigit);
 
-                    if (alreadyScaled)
+                    if (prefix == NULL)
                     {
-                        label.append(&(unit.data()[1]));
+                        char temp[50] = {0};
+                        sprintf(temp, "%.0e ", al.unity);
+                        label.append(temp);
+                        label.append(unit);
                     }
                     else
                     {
-                        label.append(unit);
+                        label.append(prefix);
+                        label.append(alreadyScaled ? unit.substr(1) : unit);
                     }
                 }
                 // sprintf( label,"%s [%c%s]", symbol, , unit);
@@ -3127,9 +3160,10 @@ void plotGLWidget::paintAxisLabelOGL(
             _snprintf(
                 buffer,
                 sizeof(buffer),
-                "%.0f%c",
+                "%.0f%s",
                 pow(10.0, rest),
-                "afpn\u00B5m-kMGTPE"[(firstdigit - rest) / 3 + 6]); // Ermittlung der Masseinheit
+                siPrefix(firstdigit - rest) ? siPrefix(firstdigit - rest)
+                                            : ""); // Ermittlung der Masseinheit
         }
     }
 
@@ -3159,6 +3193,31 @@ void plotGLWidget::paintAxisLabelOGL(
 int plotGLWidget::OGLTextOut(
     const char* buffer, double xpos, double ypos, const bool rightAligned, const bool topAligned)
 {
+#ifndef WIN32
+    // The bitmap font display lists are only created on Windows (wglUseFontBitmaps). On the
+    // other platforms, the text is queued and drawn by QPainter at the end of paintGL.
+    // The color is the current GL color, like the raster color of glRasterPos.
+    GLfloat color[4];
+    glGetFloatv(GL_CURRENT_COLOR, color);
+
+    QStringDecoder decoder(QStringDecoder::Utf8);
+    QString text = decoder(QByteArray(buffer));
+    if (decoder.hasError())
+    {
+        text = QString::fromLatin1(buffer); // e.g. units of data objects in Latin-1
+    }
+
+    m_textItems.append(TextItem{
+        text,
+        xpos,
+        ypos,
+        rightAligned,
+        topAligned,
+        QColor::fromRgbF(color[0], color[1], color[2]),
+        m_textPixelSize});
+    return 0;
+#endif
+
     glPushAttrib(GL_LIST_BIT); // Pushes The Display List Bits
     glMatrixMode(GL_PROJECTION);
     glPushMatrix();
@@ -3187,9 +3246,91 @@ int plotGLWidget::OGLTextOut(
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
+//! restores the fixed-function GL state that QPainter (paintTextItems) may have changed
+/*
+    QPainter uses the OpenGL 2 paint engine (shaders, vertex attribute arrays, blending) on the
+    framebuffer of the QOpenGLWidget. The plot itself uses the fixed-function pipeline.
+*/
+void plotGLWidget::restoreGLStateAfterQPainter()
+{
+    QOpenGLFunctions* f = context()->functions();
+    f->glUseProgram(0);
+    f->glActiveTexture(GL_TEXTURE0);
+    f->glBindBuffer(GL_ARRAY_BUFFER, 0);
+    for (GLuint i = 0; i < 3; ++i)
+    {
+        f->glDisableVertexAttribArray(i);
+    }
+
+    // GL_TEXTURE_2D stays enabled (initializeGL) and the surface is drawn with the bound
+    // texture; QPainter leaves its glyph cache texture bound.
+    glBindTexture(GL_TEXTURE_2D, m_cBarTexture);
+    glEnableClientState(GL_VERTEX_ARRAY);
+    glEnableClientState(GL_COLOR_ARRAY);
+    glDisable(GL_BLEND);
+    glDisable(GL_SCISSOR_TEST);
+    glDisable(GL_STENCIL_TEST);
+    glEnable(GL_DEPTH_TEST);
+    glDepthFunc(GL_LEQUAL);
+    glDepthMask(GL_TRUE);
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+}
+
+//----------------------------------------------------------------------------------------------------------------------------------
+//! draws the texts queued by OGLTextOut with QPainter
+/*
+    The positions are normalized device coordinates, like for glRasterPos2f with identity
+    matrices: (x, y) is the left end of the base line, or the right end if rightAligned. If
+    topAligned, the text is below (x, y).
+*/
+void plotGLWidget::paintTextItems()
+{
+    if (m_textItems.isEmpty())
+    {
+        return;
+    }
+
+    QPainter painter(this);
+    painter.setRenderHint(QPainter::TextAntialiasing);
+    QFont textFont = font();
+
+    for (const TextItem& item : std::as_const(m_textItems))
+    {
+        textFont.setPixelSize(item.pixelSize);
+        painter.setFont(textFont);
+        painter.setPen(item.color);
+        const QFontMetricsF metrics(textFont);
+
+        double x = (item.x + 1.0) * 0.5 * width();
+        double y = (1.0 - item.y) * 0.5 * height();
+
+        if (item.rightAligned)
+        {
+            x -= metrics.horizontalAdvance(item.text);
+        }
+        if (item.topAligned)
+        {
+            y += metrics.ascent();
+        }
+
+        painter.drawText(QPointF(x, y), item.text);
+    }
+
+    painter.end();
+    m_textItems.clear();
+}
+
+//----------------------------------------------------------------------------------------------------------------------------------
 
 void plotGLWidget::OGLMakeFont(int size)
 {
+#ifndef WIN32
+    // texts are drawn by QPainter (see OGLTextOut, paintTextItems). The factor approximately
+    // corresponds to the default bitmap font of Windows for the default m_fontsize (10).
+    m_textPixelSize = qMax(6, qRound(1.3 * size));
+    return;
+#endif
+
     QFont oldFont = font();
 #if (QT_VERSION >= QT_VERSION_CHECK(5, 15, 0))
     QFont myFont("Arial", -size, QFont::Light & QFont::PreferBitmap);
