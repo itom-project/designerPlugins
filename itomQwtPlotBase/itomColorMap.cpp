@@ -553,6 +553,18 @@ uint ItomColorMap::colorIndex(int numColors, const QwtInterval& interval, double
 
     const double ratio = (value - minimum) / (maximum - minimum);
 
+    // In logarithmic scales, the lower limit is clipped to a small positive number (see above).
+    // A value between zero and this limit leads to a negative ratio (or NaN). The cast of such
+    // a ratio to uint gives an index far outside of the color table. Clip it to a valid index.
+    if (!(ratio > 0.0))
+    {
+        return 0;
+    }
+    else if (ratio >= 1.0)
+    {
+        return maxIndex;
+    }
+
     uint index;
     if (d_data->mode == FixedColors)
     {
