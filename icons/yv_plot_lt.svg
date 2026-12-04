@@ -7,7 +7,7 @@
    id="svg2"
    version="1.1"
    inkscape:version="1.4.2 (ebf0e94, 2025-05-08)"
-   sodipodi:docname="yv_plot_LT.svg"
+   sodipodi:docname="yv_plot_lt.svg"
    inkscape:export-filename="D:\itom\sources\designerplugins\icons\yvm_plot_lt.png"
    inkscape:export-xdpi="90"
    inkscape:export-ydpi="90"
@@ -520,9 +520,9 @@
      borderopacity="1.0"
      inkscape:pageopacity="0.0"
      inkscape:pageshadow="2"
-     inkscape:zoom="10.24"
-     inkscape:cx="40.527344"
-     inkscape:cy="23.583984"
+     inkscape:zoom="28.963094"
+     inkscape:cx="40.914138"
+     inkscape:cy="41.690988"
      inkscape:document-units="px"
      inkscape:current-layer="g8207"
      showgrid="true"
@@ -574,18 +574,6 @@
          transform="matrix(0.78864328,0,0,0.78864328,6.7402827,215.59415)"
          style="stroke-width:6.34000206;stroke-miterlimit:1;stroke-dasharray:none">
         <path
-           style="fill:none;stroke:#00ff00;stroke-width:6.34000206;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:1;stroke-opacity:1;stroke-dasharray:none"
-           d="m 24.421329,1028.0542 8.876003,-31.70002 29.16401,31.70002 13.948004,-16.484"
-           id="path4277-4-0"
-           inkscape:connector-curvature="0"
-           sodipodi:nodetypes="cccc" />
-        <path
-           style="fill:none;stroke:#0000ff;stroke-width:6.34000206;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:1;stroke-opacity:1;stroke-dasharray:none"
-           d="m 21.885329,992.55018 20.288006,-7.608 11.412004,41.84402 22.824007,-34.23602"
-           id="path4277-4"
-           inkscape:connector-curvature="0"
-           sodipodi:nodetypes="cccc" />
-        <path
            style="fill:none;stroke:#ff0000;stroke-width:5.00000003;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;fill-opacity:1;stroke-miterlimit:1;stroke-dasharray:none"
            d="m 26,31 9,-12 8,19 11,-34 8,20 0,0"
            id="path4277"
@@ -595,107 +583,104 @@
            id="g4063"
            style="filter:url(#filter4086)"
            transform="matrix(0.97506412,0,0,1,-0.17577465,0)" />
+        <rect
+           ry="0"
+           y="981.13818"
+           x="20.617329"
+           height="50.719933"
+           width="3.8040016"
+           id="rect4086"
+           style="fill:#ffffff;fill-opacity:1;stroke:none" />
+        <rect
+           transform="rotate(-90)"
+           y="20.617338"
+           x="-1031.8582"
+           height="50.719994"
+           width="3.8039322"
+           id="rect4086-1"
+           style="fill:#ffffff;fill-opacity:1;stroke:none" />
+        <rect
+           y="1031.8582"
+           x="20.617329"
+           height="3.8040011"
+           width="3.8040011"
+           id="rect4106"
+           style="fill:#ffffff;fill-opacity:1;stroke:none" />
+        <rect
+           y="1031.8582"
+           x="32.029331"
+           height="3.8040013"
+           width="3.8040013"
+           id="rect4106-2"
+           style="fill:#ffffff;fill-opacity:1;stroke:none" />
+        <rect
+           y="1031.8582"
+           x="43.441334"
+           height="3.8040013"
+           width="3.8040013"
+           id="rect4106-3"
+           style="fill:#ffffff;fill-opacity:1;stroke:none" />
+        <rect
+           y="1031.8582"
+           x="54.85334"
+           height="3.8040013"
+           width="3.8040013"
+           id="rect4106-34"
+           style="fill:#ffffff;fill-opacity:1;stroke:none" />
+        <rect
+           y="1031.8582"
+           x="66.265343"
+           height="3.8040013"
+           width="3.8040013"
+           id="rect4106-1"
+           style="fill:#ffffff;fill-opacity:1;stroke:none" />
         <g
-           id="g3152">
+           transform="rotate(-90,5.4013,1038.1982)"
+           id="g4177">
           <rect
-             ry="0"
-             y="981.13818"
-             x="20.617329"
-             height="50.719933"
-             width="3.8040016"
-             id="rect4086"
-             style="fill:#000000;fill-opacity:1;stroke:none" />
-          <rect
-             transform="matrix(0,-1,1,0,0,0)"
-             y="20.617329"
-             x="-1031.8582"
-             height="50.719994"
-             width="3.8039322"
-             id="rect4086-1"
-             style="fill:#000000;fill-opacity:1;stroke:none" />
-          <rect
-             y="1031.8582"
-             x="20.617329"
-             height="3.8040011"
-             width="3.8040011"
-             id="rect4106"
-             style="fill:#000000;fill-opacity:1;stroke:none" />
-          <rect
-             y="1031.8582"
-             x="32.029331"
-             height="3.8040013"
+             style="fill:#ffffff;fill-opacity:1;stroke:none"
+             id="rect4106-13"
              width="3.8040013"
-             id="rect4106-2"
-             style="fill:#000000;fill-opacity:1;stroke:none" />
-          <rect
-             y="1031.8582"
-             x="43.441334"
              height="3.8040013"
-             width="3.8040013"
-             id="rect4106-3"
-             style="fill:#000000;fill-opacity:1;stroke:none" />
+             x="-1053.4142"
+             y="11.741325"
+             transform="rotate(-90)" />
           <rect
-             y="1031.8582"
-             x="54.85334"
-             height="3.8040013"
+             style="fill:#ffffff;fill-opacity:1;stroke:none"
+             id="rect4106-2-8"
              width="3.8040013"
-             id="rect4106-34"
-             style="fill:#000000;fill-opacity:1;stroke:none" />
+             height="3.8040013"
+             x="-1053.4142"
+             y="23.153328"
+             transform="rotate(-90)" />
           <rect
-             y="1031.8582"
-             x="66.265343"
-             height="3.8040013"
+             style="fill:#ffffff;fill-opacity:1;stroke:none"
+             id="rect4106-3-7"
              width="3.8040013"
-             id="rect4106-1"
-             style="fill:#000000;fill-opacity:1;stroke:none" />
-          <g
-             transform="matrix(0,-1,1,0,-1032.7969,1043.5995)"
-             id="g4177">
-            <rect
-               style="fill:#000000;fill-opacity:1;stroke:none"
-               id="rect4106-13"
-               width="3.8040013"
-               height="3.8040013"
-               x="-1053.4142"
-               y="11.741325"
-               transform="matrix(0,-1,1,0,0,0)" />
-            <rect
-               style="fill:#000000;fill-opacity:1;stroke:none"
-               id="rect4106-2-8"
-               width="3.8040013"
-               height="3.8040013"
-               x="-1053.4142"
-               y="23.153328"
-               transform="matrix(0,-1,1,0,0,0)" />
-            <rect
-               style="fill:#000000;fill-opacity:1;stroke:none"
-               id="rect4106-3-7"
-               width="3.8040013"
-               height="3.8040013"
-               x="-1053.4142"
-               y="34.565331"
-               transform="matrix(0,-1,1,0,0,0)" />
-            <rect
-               style="fill:#000000;fill-opacity:1;stroke:none"
-               id="rect4106-34-4"
-               width="3.8040013"
-               height="3.8040013"
-               x="-1053.4142"
-               y="45.977337"
-               transform="matrix(0,-1,1,0,0,0)" />
-            <rect
-               style="fill:#000000;fill-opacity:1;stroke:none"
-               id="rect4106-1-2"
-               width="3.8040013"
-               height="3.8040013"
-               x="-1053.4142"
-               y="57.389339"
-               transform="matrix(0,-1,1,0,0,0)" />
-          </g>
+             height="3.8040013"
+             x="-1053.4142"
+             y="34.565331"
+             transform="rotate(-90)" />
+          <rect
+             style="fill:#ffffff;fill-opacity:1;stroke:none"
+             id="rect4106-34-4"
+             width="3.8040013"
+             height="3.8040013"
+             x="-1053.4142"
+             y="45.977337"
+             transform="rotate(-90)" />
+          <rect
+             style="fill:#ffffff;fill-opacity:1;stroke:none"
+             id="rect4106-1-2"
+             width="3.8040013"
+             height="3.8040013"
+             x="-1053.4142"
+             y="57.389339"
+             transform="rotate(-90)" />
         </g>
         <text
            xml:space="preserve"
-           style="font-size:30.57133293px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Verdana;-inkscape-font-specification:Verdana"
+           style="font-size:30.57133293px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;font-family:Verdana;-inkscape-font-specification:Verdana"
            x="28.56119"
            y="1053.6041"
            id="text4403"><tspan
@@ -703,10 +688,10 @@
              id="tspan4405"
              x="28.56119"
              y="1053.6041"
-             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Verdana;-inkscape-font-specification:Verdana">y</tspan></text>
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Verdana;-inkscape-font-specification:Verdana;fill:#ffffff;fill-opacity:1">y</tspan></text>
         <text
            xml:space="preserve"
-           style="font-size:42.8840065px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;font-family:Verdana;-inkscape-font-specification:Verdana"
+           style="font-size:42.8840065px;font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:125%;letter-spacing:0px;word-spacing:0px;fill:#ffffff;fill-opacity:1;stroke:none;font-family:Verdana;-inkscape-font-specification:Verdana"
            x="-8.5466814"
            y="1024.2502"
            id="text4403-1"><tspan
@@ -714,7 +699,7 @@
              id="tspan4405-7"
              x="-8.5466814"
              y="1024.2502"
-             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Verdana;-inkscape-font-specification:Verdana">v</tspan></text>
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-family:Verdana;-inkscape-font-specification:Verdana;fill:#ffffff;fill-opacity:1">v</tspan></text>
       </g>
     </g>
   </g>

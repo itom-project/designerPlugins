@@ -4,12 +4,14 @@
         <file>icons/directLightOn.svg</file>
         <file>icons/light.svg</file>
         <file>icons/lightDir.svg</file>
+        <file>icons/lightDir_or.svg</file>
         <file>icons/lightDirOn.svg</file>
+        <file>icons/lightDirOn_or.svg</file>
         <file>icons/lightOn.svg</file>
         <file>icons/plotDelta.svg</file>
         <file>icons/plotZ.svg</file>
         <file>icons/rothl.svg</file>
-        <file>icons/rothl_or.png</file>
+        <file>icons/rothl_or.svg</file>
         <file>icons/rothr.svg</file>
         <file>icons/rothr_or.svg</file>
         <file>icons/rotipl.svg</file>

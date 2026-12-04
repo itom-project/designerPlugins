@@ -684,7 +684,7 @@ void Plot1DWidget::setButtonStyle(int style)
         m_pActDataReprFirstRow->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xv_plot_lt.svg"));
         m_pActDataReprFirstColumn->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yv_plot_lt.svg"));
         m_pActDataReprMultiRows->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/xvm_plot_lt.svg"));
-        m_pActDataReprMultiCols->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yvm_plot_lt.png"));
+        m_pActDataReprMultiCols->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yvm_plot_lt.svg"));
         m_pActDataReprMultiLayer->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/yxvzm_plot_lt.svg"));
         m_pActRGBA->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGBA_RGB_lt.svg"));
         m_pActGray->setIcon(QIcon(":/itomDesignerPlugins/axis_lt/icons/RGB_Gray_lt.svg"));

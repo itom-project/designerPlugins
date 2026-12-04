@@ -155,7 +155,7 @@
     </qresource>
     <qresource prefix="/itomDesignerPlugins/axis_lt">
         <file>icons/xvm_plot_lt.svg</file>
-        <file>icons/yvm_plot_lt.png</file>
+        <file>icons/yvm_plot_lt.svg</file>
         <file>icons/xv_plot_lt.svg</file>
         <file>icons/yv_plot_lt.svg</file>
         <file>icons/yxvzm_plot_lt.svg</file>
