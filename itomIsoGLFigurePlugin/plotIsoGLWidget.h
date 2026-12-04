@@ -35,6 +35,8 @@
 #include <qapplication.h>
 #include <qqueue.h>
 #include <qmenu.h>
+#include <qcolor.h>
+#include <qvector.h>
 
 #include "DataObject/dataobj.h"
 #include "DataObject/dataObjectFuncs.h"
@@ -194,7 +196,23 @@ class plotGLWidget : public QOpenGLWidget
         double m_gamma;
         int m_glVer;
         std::string m_errorDisplMsg;
-        GLuint m_myCharBitmapBuffer;
+        GLuint m_myCharBitmapBuffer = 0; //!< display lists of the font (Windows: wglUseFontBitmaps)
+
+        //! text that OGLTextOut queues on other platforms than Windows, drawn by QPainter
+        struct TextItem
+        {
+            QString text;
+            double x; //!< normalized device coordinates (-1..1)
+            double y;
+            bool rightAligned;
+            bool topAligned;
+            QColor color;
+            int pixelSize;
+        };
+        QVector<TextItem> m_textItems;
+        int m_textPixelSize = 13; //!< font size of the queued texts in pixels (see OGLMakeFont)
+        void restoreGLStateAfterQPainter();
+        void paintTextItems();
         int           m_NumElements;
         GLfloat       *m_pTriangles;
         GLubyte       *m_pColTriangles;
