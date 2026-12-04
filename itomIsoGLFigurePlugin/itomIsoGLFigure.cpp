@@ -68,24 +68,15 @@ ItomIsoGLWidget::ItomIsoGLWidget(const QString &itomSettingsFile, const ito::Par
 
     QMenu *contextMenu = new QMenu(tr("plot2D"), this);
 
-    QGLFormat fmt;
-    fmt.setOverlay(0);
-    fmt.setDepth(1);
-    fmt.setDoubleBuffer(0);
-//    fmt.setDirectRendering(1);
-//    fmt.setStereo(0);
-//    if (fmt.swapInterval() != -1)
-//        fmt.setSwapInterval(0);
-    fmt.setProfile(QGLFormat::NoProfile);
+    // plotGLWidget uses the fixed-function pipeline (glBegin, display lists, GLU), so it
+    // needs a desktop OpenGL context with the compatibility profile. QOpenGLWidget renders
+    // into a framebuffer object, therefore no double buffer is requested.
+    QSurfaceFormat fmt;
+    fmt.setRenderableType(QSurfaceFormat::OpenGL);
+    fmt.setProfile(QSurfaceFormat::CompatibilityProfile);
+    fmt.setDepthBufferSize(24);
 
-    int glVer = QGLFormat::openGLVersionFlags();
-    if (glVer >= 32)
-    {
-        fmt.setVersion(1, 5);
-    }
-//    QGLFormat::setDefaultFormat(fmt);
-
-    m_pContent = new plotGLWidget(contextMenu, fmt, this, 0);
+    m_pContent = new plotGLWidget(contextMenu, fmt, this);
     m_pContent->setObjectName("canvasWidget");
 
     setCentralWidget(m_pContent);
@@ -521,7 +512,7 @@ void ItomIsoGLWidget::mnuActSave()
 
     if (!fileName.isEmpty())
     {
-        QImage img = this->m_pContent->grabFrameBuffer();
+        QImage img = this->m_pContent->grabFramebuffer();
 
         // flags to make the document look like the widget
 //        renderer.setDiscardFlag(GVPlotRenderer::DiscardBackground, false);
@@ -1042,7 +1033,7 @@ bool ItomIsoGLWidget::winEvent(MSG * message, long * result)
                 abs(pEvent.u.spwData.mData[SI_RY]) > 2)
                 {
                     m_pContent->rotateView(0.001* pEvent.u.spwData.mData[SI_RX], 0.001 * pEvent.u.spwData.mData[SI_RZ], 0.001 * pEvent.u.spwData.mData[SI_RY]);
-                    m_pContent->paintEvent(NULL);
+                    m_pContent->update();
                 }
             }
             break;
