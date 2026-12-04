@@ -112,8 +112,8 @@ int plotGLWidget::initOGL2(const int width, const int height)
 
 //----------------------------------------------------------------------------------------------------------------------------------
 plotGLWidget::plotGLWidget(
-    QMenu* contextMenu, QGLFormat& fmt, QWidget* parent, const QGLWidget* shareWidget) :
-    QGLWidget(fmt, parent, shareWidget, Qt::Widget),
+    QMenu* contextMenu, const QSurfaceFormat& fmt, QWidget* parent) :
+    QOpenGLWidget(parent, Qt::Widget),
     m_contextMenu(contextMenu), m_pParent(parent), m_paletteNum(0), m_lineplotUID(0),
     m_cBarTexture(0), m_drawTitle(false), m_backgnd(true), m_drawLightDir(false),
     m_forceCubicVoxel(false), m_forceReplot(true), m_isInit(0), m_gamma(1), m_TransX(0.0),
@@ -132,6 +132,7 @@ plotGLWidget::plotGLWidget(
 #endif
     m_pContentWhileRastering(NULL), m_invalid(1.6e308), m_nthreads(2)
 {
+    setFormat(fmt); // must be set before the widget is shown (QOpenGLWidget)
     this->setMouseTracking(false); //(mouse tracking is controlled by action in WinMatplotlib)
 
     m_timer.setSingleShot(true);
@@ -234,13 +235,19 @@ plotGLWidget::~plotGLWidget()
     m_isInit |= ~IS_INIT;
     Sleep(100);
 
-    if (m_myCharBitmapBuffer)
-        glDeleteLists(m_myCharBitmapBuffer, 256);
+    // QOpenGLWidget: the GL resources can only be deleted with the context of this widget
+    // being current, and only if it has been initialized (initializeGL)
+    if (isValid())
+    {
+        makeCurrent();
 
-    glDeleteTextures(1, &m_cBarTexture); // Create The Texture
+        if (m_myCharBitmapBuffer != 0)
+            glDeleteLists(m_myCharBitmapBuffer, 256);
 
-    if (m_myCharBitmapBuffer != 0)
-        glDeleteLists(m_myCharBitmapBuffer, 256);
+        glDeleteTextures(1, &m_cBarTexture);
+
+        doneCurrent();
+    }
 
     if (m_pColTriangles != NULL)
         free(m_pColTriangles);
@@ -323,7 +330,7 @@ void plotGLWidget::initializeGL()
     glDepthFunc(GL_LEQUAL); // welcher Test
     glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST); // Perspektivenkorrektur an
     glHint(GL_LINE_SMOOTH_HINT, GL_NICEST); // Linien Antialiasing
-    glClearColor(255.0f, 255.0f, 255.0f, 0.0f); // weisser Hintergrund
+    glClearColor(1.0f, 1.0f, 1.0f, 1.0f); // weisser Hintergrund (opaque: QOpenGLWidget composes the alpha channel)
 
     glEnable(GL_TEXTURE_2D);
 
@@ -452,9 +459,9 @@ void plotGLWidget::paintGL()
     glLoadIdentity();
 
     if (!m_backgnd)
-        glClearColor(0.0f, 0.0f, 0.0f, 0.0f); // black background
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // black background (opaque)
     else
-        glClearColor(255.0f, 255.0f, 255.0f, 0.0f); // white background
+        glClearColor(1.0f, 1.0f, 1.0f, 1.0f); // white background (opaque)
 
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // clear screen and depth buffer
 
@@ -3195,9 +3202,12 @@ void plotGLWidget::OGLMakeFont(int size)
         glDeleteLists(m_myCharBitmapBuffer, 256);
     m_myCharBitmapBuffer = glGenLists(256); // Storage For 256 Characters
 #ifdef WIN32
-    HWND hwnd = (HWND)winId();
-    wglUseFontBitmaps(
-        GetDC(hwnd), 0, 255, m_myCharBitmapBuffer); // Builds 96 Characters Starting At Character 32
+    // The display lists are created in the current GL context. The device context only
+    // provides the (default GDI) font. QWidget::winId() is not used, since it would turn this
+    // QOpenGLWidget into a native window.
+    HDC hdc = GetDC(NULL);
+    wglUseFontBitmaps(hdc, 0, 255, m_myCharBitmapBuffer); // Builds 256 characters starting at 0
+    ReleaseDC(NULL, hdc);
 #endif
 
     this->setFont(oldFont);
@@ -3528,6 +3538,19 @@ void plotGLWidget::setColorMap(QString palette)
     }
 
     m_currentPalette = newPalette.colorVector256;
+
+    // QOpenGLWidget: GL calls outside of initializeGL/paintGL/resizeGL need the context of
+    // this widget. Before initializeGL, there is no context yet; initializeGL then sets up
+    // the color bar texture itself.
+    if (!isValid())
+    {
+        m_isInit |= IS_INIT;
+        ResetColors();
+        update();
+        return;
+    }
+
+    makeCurrent();
     glBindTexture(GL_TEXTURE_2D, m_cBarTexture);
     GLfloat *par, *pag, *pab;
 
@@ -3590,6 +3613,7 @@ void plotGLWidget::setColorMap(QString palette)
 
     delete[] src;
     glBindTexture(GL_TEXTURE_2D, m_cBarTexture);
+    doneCurrent();
 
     m_isInit |= IS_INIT;
     ResetColors();

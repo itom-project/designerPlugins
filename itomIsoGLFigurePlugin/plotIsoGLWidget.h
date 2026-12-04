@@ -23,7 +23,8 @@
 #ifndef plotGLWidget_H
 #define plotGLWidget_H
 
-#include <QtOpenGL/qgl.h>
+#include <qopenglwidget.h>
+#include <qsurfaceformat.h>
 #include <qwidget.h>
 #include <qstring.h>
 #include <qevent.h>
@@ -103,13 +104,13 @@ struct ObjectInfo
 class ItomIsoGLWidget;
 
 
-class plotGLWidget : public QGLWidget
+class plotGLWidget : public QOpenGLWidget
 {
     Q_OBJECT
     public:
         friend class ItomIsoGLWidget;
 
-        plotGLWidget(QMenu *contextMenu, QGLFormat &fmt, QWidget *parent = 0, const QGLWidget *shareWidget = 0);
+        plotGLWidget(QMenu *contextMenu, const QSurfaceFormat &fmt, QWidget *parent = 0);
         ~plotGLWidget();
 
         void refreshPlot(ito::ParamBase *dataObj);
@@ -134,11 +135,11 @@ class plotGLWidget : public QGLWidget
         void enableInit() { if (!(m_isInit & -1)) m_isInit |= 1; }
         void disableInit() { m_isInit &= ~1; }
         bool lightArrowEnabled();
-        void paintGL();
-        void resizeGL(int width, int height);
+        void paintGL() override;
+        void resizeGL(int width, int height) override;
 //        void paintEvent(QPaintEvent *pevent);
 //        void resizeEvent(QResizeEvent *pevent);
-        void initializeGL();
+        void initializeGL() override;
 
         bool m_showContextMenu;
 

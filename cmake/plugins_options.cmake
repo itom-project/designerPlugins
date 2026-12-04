@@ -1,9 +1,6 @@
 
 macro(itom_plugin_option PLUGIN_ID)
 
-    # PLUGIN_itomIsoGLFigurePlugin is OFF on every platform: it is based on QGLWidget
-    # (QtOpenGL/qgl.h), which was removed in Qt 6. It has to be ported to QOpenGLWidget first.
-
     set(PLUGINS_LIST    # Legend: X = OFF, D = Default, S = Setup, T = Test
     "+---------------------------------+-----------------------------------+"
     "| **Plugin**                      |  Win  | macOS | Ubu2604 | Rasbian |"
@@ -14,7 +11,7 @@ macro(itom_plugin_option PLUGIN_ID)
     "+---------------------------------+-----------------------------------+"
     "| PLUGIN_itom2DQwtPlot            |   D   |   D   |    D    |    D    |"
     "+---------------------------------+-----------------------------------+"
-    "| PLUGIN_itomIsoGLFigurePlugin    |   X   |   X   |    X    |    X    |"
+    "| PLUGIN_itomIsoGLFigurePlugin    |   X   |   D   |    D    |    D    |"
     "+---------------------------------+-----------------------------------+"
     "| PLUGIN_matplotlibPlot           |   D   |   D   |    D    |    D    |"
     "+---------------------------------+-----------------------------------+"
