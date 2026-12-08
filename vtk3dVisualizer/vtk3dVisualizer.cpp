@@ -55,6 +55,11 @@
 
 #include "vtkSmartPointer.h"
 #include "vtkCubeAxesActor.h"
+#include "vtkMath.h"
+#include "vtkProp.h"
+
+#include <algorithm>
+#include <cmath>
 #include "vtkVersionMacros.h"
 #include "vtkCamera.h"
 #include "vtkVersion.h"
@@ -102,7 +107,9 @@ public:
         coordinateSysVisible(true),
         coordinateSysPos(0,0,0),
         canvasUpdateQueued(false)
-    {}
+    {
+        cubeAxesAuto[0] = cubeAxesAuto[1] = cubeAxesAuto[2] = true;
+    }
 
     double pointPickSphereRadius;
     QColor pointPickSphereColor;
@@ -145,7 +152,95 @@ public:
     QMap<QByteArray, QAction*> actions;
     QString title;
     bool canvasUpdateQueued;
+
+    //!< true if the range of the x-, y- or z-axis of the cube axes follows the displayed items
+    bool cubeAxesAuto[3];
 };
+
+//------------------------------------------------------------------------------------------------------------------------
+/*!
+    \brief sets the range of all cube axes in auto mode to the bounds of all visible clouds, meshes
+    and geometries.
+
+    The cube axes actor itself, the coordinate system and 2D items (texts) are not considered. If no
+    item with valid bounds is visible, the axes in auto mode keep their current range.
+*/
+static void updateAutoCubeAxesBounds(Vtk3dVisualizerPrivate* d)
+{
+    if (!d->cubeAxesAuto[0] && !d->cubeAxesAuto[1] && !d->cubeAxesAuto[2])
+    {
+        return;
+    }
+
+    double dataBounds[6];
+    vtkMath::UninitializeBounds(dataBounds);
+
+    auto addBounds = [&dataBounds](vtkProp* prop) {
+        if (!prop || !prop->GetVisibility() || !prop->GetUseBounds())
+        {
+            return;
+        }
+
+        const double* b = prop->GetBounds(); // nullptr for 2D props like texts
+
+        if (!b || !vtkMath::AreBoundsInitialized(b))
+        {
+            return;
+        }
+
+        if (!vtkMath::AreBoundsInitialized(dataBounds))
+        {
+            std::copy(b, b + 6, dataBounds);
+            return;
+        }
+
+        for (int i = 0; i < 6; i += 2)
+        {
+            dataBounds[i] = std::min(dataBounds[i], b[i]);
+            dataBounds[i + 1] = std::max(dataBounds[i + 1], b[i + 1]);
+        }
+    };
+
+    for (const auto& item : *(d->PCLVis->getCloudActorMap()))
+    {
+        addBounds(item.second.actor);
+    }
+
+    for (const auto& item : *(d->PCLVis->getShapeActorMap()))
+    {
+        addBounds(item.second);
+    }
+
+    if (!vtkMath::AreBoundsInitialized(dataBounds))
+    {
+        return;
+    }
+
+    double bounds[6];
+    d->cubeAxesActor->GetBounds(bounds);
+
+    for (int axis = 0; axis < 3; ++axis)
+    {
+        if (d->cubeAxesAuto[axis])
+        {
+            double minimum = dataBounds[2 * axis];
+            double maximum = dataBounds[2 * axis + 1];
+
+            if (maximum - minimum <= 0.0)
+            {
+                // flat data along this axis: give the axis a small, non-zero range
+                const double margin = std::max(0.5, std::abs(minimum) * 0.01);
+                minimum -= margin;
+                maximum += margin;
+            }
+
+            bounds[2 * axis] = minimum;
+            bounds[2 * axis + 1] = maximum;
+        }
+    }
+
+    d->cubeAxesActor->SetBounds(bounds);
+}
 
 
 
@@ -1809,23 +1904,45 @@ void Vtk3dVisualizer::itemClicked(QTreeWidgetItem *item, int column)
 
 
 //----------------------------------------------------------------------------------------------------------------------------------
+//! returns the range of the cube axis with the index axis (0: x, 1: y, 2: z) including its auto flag
+static ito::AutoInterval getCubeAxesInterval(Vtk3dVisualizerPrivate* d, int axis)
+{
+    updateAutoCubeAxesBounds(d);
+    const double* bounds = d->cubeAxesActor->GetBounds();
+    return ito::AutoInterval(bounds[2 * axis], bounds[2 * axis + 1], d->cubeAxesAuto[axis]);
+}
+
+//----------------------------------------------------------------------------------------------------------------------------------
+//! sets a fixed range or the auto mode for the cube axis with the index axis (0: x, 1: y, 2: z)
+static void setCubeAxesInterval(
+    Vtk3dVisualizerPrivate* d, int axis, const ito::AutoInterval& interval)
+{
+    d->cubeAxesAuto[axis] = interval.isAuto();
+
+    if (interval.isAuto())
+    {
+        updateAutoCubeAxesBounds(d);
+    }
+    else
+    {
+        double bounds[6];
+        d->cubeAxesActor->GetBounds(bounds);
+        bounds[2 * axis] = interval.minimum();
+        bounds[2 * axis + 1] = interval.maximum();
+        d->cubeAxesActor->SetBounds(bounds);
+    }
+}
+
+//----------------------------------------------------------------------------------------------------------------------------------
 ito::AutoInterval Vtk3dVisualizer::getXAxisInterval(void) const
 {
-    double *bounds = d->cubeAxesActor->GetBounds();
-    return ito::AutoInterval(bounds[0], bounds[1]);
+    return getCubeAxesInterval(d, 0);
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
 void Vtk3dVisualizer::setXAxisInterval(ito::AutoInterval interval)
 {
-    double bounds[6];
-    d->cubeAxesActor->GetBounds(bounds);
-    if (!interval.isAuto())
-    {
-        bounds[0] = interval.minimum();
-        bounds[1] = interval.maximum();
-        d->cubeAxesActor->SetBounds(bounds);
-    }
+    setCubeAxesInterval(d, 0, interval);
     updateCanvas();
     updatePropertyDock();
 }
@@ -1833,21 +1950,13 @@ void Vtk3dVisualizer::setXAxisInterval(ito::AutoInterval interval)
 //----------------------------------------------------------------------------------------------------------------------------------
 ito::AutoInterval Vtk3dVisualizer::getYAxisInterval(void) const
 {
-    double *bounds = d->cubeAxesActor->GetBounds();
-    return ito::AutoInterval(bounds[2], bounds[3]);
+    return getCubeAxesInterval(d, 1);
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
 void Vtk3dVisualizer::setYAxisInterval(ito::AutoInterval interval)
 {
-    double bounds[6];
-    d->cubeAxesActor->GetBounds(bounds);
-    if (!interval.isAuto())
-    {
-        bounds[2] = interval.minimum();
-        bounds[3] = interval.maximum();
-        d->cubeAxesActor->SetBounds(bounds);
-    }
+    setCubeAxesInterval(d, 1, interval);
     updateCanvas();
     updatePropertyDock();
 }
@@ -1855,21 +1964,13 @@ void Vtk3dVisualizer::setYAxisInterval(ito::AutoInterval interval)
 //----------------------------------------------------------------------------------------------------------------------------------
 ito::AutoInterval Vtk3dVisualizer::getZAxisInterval(void) const
 {
-    double *bounds = d->cubeAxesActor->GetBounds();
-    return ito::AutoInterval(bounds[4], bounds[5]);
+    return getCubeAxesInterval(d, 2);
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
 void Vtk3dVisualizer::setZAxisInterval(ito::AutoInterval interval)
 {
-    double bounds[6];
-    d->cubeAxesActor->GetBounds(bounds);
-    if (!interval.isAuto())
-    {
-        bounds[4] = interval.minimum();
-        bounds[5] = interval.maximum();
-        d->cubeAxesActor->SetBounds(bounds);
-    }
+    setCubeAxesInterval(d, 2, interval);
     updateCanvas();
     updatePropertyDock();
 }
@@ -2567,6 +2668,7 @@ void Vtk3dVisualizer::updateCanvas()
 {
 #ifdef LEGACY_VTK
     //old opengl
+    updateAutoCubeAxesBounds(d);
     d->pclCanvas->update();
 #else
     //new opengl
@@ -2585,10 +2687,14 @@ void Vtk3dVisualizer::updateCanvasImmediately()
 {
 #ifdef LEGACY_VTK
     // old opengl
+    updateAutoCubeAxesBounds(d);
     d->pclCanvas->update();
 #else
     //new opengl
     d->canvasUpdateQueued = false;
+
+    // items might have been added, removed, moved or hidden
+    updateAutoCubeAxesBounds(d);
 
 #if VTK_MAJOR_VERSION >= 9
     d->pclCanvas->renderWindow()->Render();
