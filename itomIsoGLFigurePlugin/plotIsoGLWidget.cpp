@@ -43,8 +43,38 @@
 #include <OpenGL/gl.h>
 #include <OpenGL/glu.h>
 #else // __APPLE__
+// Windows: GL/gl.h and GL/glu.h need APIENTRY, WINGDIAPI and CALLBACK (usually from
+// windows.h). The Qt OpenGL headers above define APIENTRY and WINGDIAPI only
+// temporarily (see qopengl.h) and remove them again, so glu.h would fail. Define them
+// the same way as Qt, without including windows.h.
+#if defined(_WIN32)
+#ifndef APIENTRY
+#define APIENTRY __stdcall
+#define ITOM_UNDEF_APIENTRY
+#endif
+#ifndef WINGDIAPI
+#define WINGDIAPI __declspec(dllimport)
+#define ITOM_UNDEF_WINGDIAPI
+#endif
+#ifndef CALLBACK
+#define CALLBACK __stdcall
+#define ITOM_UNDEF_CALLBACK
+#endif
+#endif // _WIN32
 #include <GL/gl.h>
 #include <GL/glu.h>
+#ifdef ITOM_UNDEF_APIENTRY
+#undef APIENTRY
+#undef ITOM_UNDEF_APIENTRY
+#endif
+#ifdef ITOM_UNDEF_WINGDIAPI
+#undef WINGDIAPI
+#undef ITOM_UNDEF_WINGDIAPI
+#endif
+#ifdef ITOM_UNDEF_CALLBACK
+#undef CALLBACK
+#undef ITOM_UNDEF_CALLBACK
+#endif
 #endif // __APPLE__
 
 #define _USE_MATH_DEFINES // needs to be defined to enable standard declarations of PI constant
@@ -255,7 +285,7 @@ plotGLWidget::~plotGLWidget()
 {
     hide();
     m_isInit |= ~IS_INIT;
-    Sleep(100);
+    QThread::msleep(100);
 
     // QOpenGLWidget: the GL resources can only be deleted with the context of this widget
     // being current, and only if it has been initialized (initializeGL)
