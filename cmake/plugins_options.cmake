@@ -1,5 +1,5 @@
 # Column of the plugin table below that is used for this build:
-# 1 = Win, 2 = macOS, 3 = Ubu2604 (Linux), 4 = Rasbian (Raspberry Pi OS), 5 = Jetson (NVIDIA).
+# 1 = Win, 2 = macOS, 3 = Ubu2604 (Linux), 4 = Raspbian (Raspberry Pi OS), 5 = Jetson (NVIDIA).
 # ITOM_PLUGIN_PLATFORM = Auto detects the platform; set it explicitly e.g. when building in a
 # container or cross-compiling for a Raspberry Pi or a Jetson.
 set(ITOM_PLUGIN_PLATFORM "Auto" CACHE STRING
@@ -48,28 +48,28 @@ message(STATUS "Plugin build options of ${PROJECT_NAME}: column '${_itom_plugin_
 macro(itom_plugin_option PLUGIN_ID)
 
     set(PLUGINS_LIST    # Legend: X = OFF, D = Default, S = Setup, T = Test
-    "+---------------------------------+--------------------------------------------+"
-    "| **Plugin**                      |  Win  | macOS | Ubu2604 | Rasbian | Jetson |"
-    "+=================================+============================================+"
-    "| PLUGIN_evaluateGeometrics       |   D   |   D   |    D    |    D    |   D    |"
-    "+---------------------------------+--------------------------------------------+"
-    "| PLUGIN_itom1DQwtPlot            |   D   |   D   |    D    |    D    |   D    |"
-    "+---------------------------------+--------------------------------------------+"
-    "| PLUGIN_itom2DQwtPlot            |   D   |   D   |    D    |    D    |   D    |"
-    "+---------------------------------+--------------------------------------------+"
-    "| PLUGIN_itomIsoGLFigurePlugin    |   D   |   D   |    D    |    D    |   D    |"
-    "+---------------------------------+--------------------------------------------+"
-    "| PLUGIN_matplotlibPlot           |   D   |   D   |    D    |    D    |   D    |"
-    "+---------------------------------+--------------------------------------------+"
-    "| PLUGIN_motorController          |   D   |   D   |    D    |    D    |   D    |"
-    "+---------------------------------+--------------------------------------------+"
-    "| PLUGIN_plotlyPlot               |   D   |   D   |    D    |    D    |   D    |"
-    "+---------------------------------+--------------------------------------------+"
-    "| PLUGIN_slider2D                 |   D   |   D   |    D    |    D    |   D    |"
-    "+---------------------------------+--------------------------------------------+"
-    "| PLUGIN_twipOGLPlugin            |   D   |   D   |    D    |    D    |   D    |"
-    "+---------------------------------+--------------------------------------------+"
-    "| PLUGIN_vtk3dVisualizer          |   D   |   D   |    D    |    D    |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| **Plugin**                      |  Win  | macOS | Ubu2604 | Raspbian | Jetson |"
+    "+=================================+=============================================+"
+    "| PLUGIN_evaluateGeometrics       |   D   |   D   |    D    |    D     |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| PLUGIN_itom1DQwtPlot            |   D   |   D   |    D    |    D     |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| PLUGIN_itom2DQwtPlot            |   D   |   D   |    D    |    D     |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| PLUGIN_itomIsoGLFigurePlugin    |   D   |   D   |    D    |    D     |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| PLUGIN_matplotlibPlot           |   D   |   D   |    D    |    D     |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| PLUGIN_motorController          |   D   |   D   |    D    |    D     |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| PLUGIN_plotlyPlot               |   D   |   D   |    D    |    D     |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| PLUGIN_slider2D                 |   D   |   D   |    D    |    D     |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| PLUGIN_twipOGLPlugin            |   D   |   D   |    D    |    D     |   D    |"
+    "+---------------------------------+---------------------------------------------+"
+    "| PLUGIN_vtk3dVisualizer          |   D   |   D   |    D    |    D     |   D    |"
     )
 
     set(PATTERN "${PLUGIN_ID}.*$")
