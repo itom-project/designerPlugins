@@ -437,21 +437,9 @@ Sind mehrere Kurven sichtbar, kann der Benutzer die Passende auswählen.</transl
         <translation type="unfinished">Zum globalen Min/Max</translation>
     </message>
     <message>
-        <source>set two pickers to the absolute minimum and maximum of the curve.
-If multiple curves are visible, the user can select the appropriate one.</source>
-        <translation type="obsolete">Setzt zwei Picker für das absolute &apos;Minimum und Maximim der Kurve.
-Sind mehrere Kurven sichtbar, kann der Benutzer die Passende auswählen.</translation>
-    </message>
-    <message>
         <location line="+4"/>
         <source>To Min-Max In Current View</source>
         <translation type="unfinished">Zum Min/Max in aktueller Ansicht</translation>
-    </message>
-    <message>
-        <source>set two pickers to the absolute minimum and maximum of the curve (within the current view).
-If multiple curves are visible, the user can select the appropriate one.</source>
-        <translation type="obsolete">Setzt zwei Picker für das absolute &apos;Minimum und Maximim der Kurve. (in der aktuellen Ansicht).
-Sind mehrere Kurven sichtbar, kann der Benutzer die Passende auswählen.</translation>
     </message>
     <message>
         <location line="+66"/>

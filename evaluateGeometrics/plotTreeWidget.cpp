@@ -952,7 +952,10 @@ ito::RetVal PlotTreeWidget::writeToCSV(const QFileInfo &fileName, const bool asT
 
     QFile saveFile(fileName.filePath());
 
-    saveFile.open(QIODevice::WriteOnly | QIODevice::Text);
+    if (!saveFile.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
+        return ito::RetVal(ito::retError, 0, tr("could not open file %1 for writing").arg(fileName.fileName()).toLatin1().data());
+    }
 
     QByteArray outBuffer;
     outBuffer.reserve(200);
@@ -1025,7 +1028,10 @@ ito::RetVal PlotTreeWidget::writeToXML(const QFileInfo &fileName)
 
     QFile saveFile(fileName.filePath());
 
-    saveFile.open(QIODevice::WriteOnly | QIODevice::Text);
+    if (!saveFile.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
+        return ito::RetVal(ito::retError, 0, tr("could not open file %1 for writing").arg(fileName.fileName()).toLatin1().data());
+    }
 
     QXmlStreamWriter stream(&saveFile);
     QString attrname;
@@ -1172,7 +1178,10 @@ ito::RetVal PlotTreeWidget::writeToRAW(const QFileInfo &fileName)
 
     QFile saveFile(fileName.filePath());
 
-    saveFile.open(QIODevice::WriteOnly | QIODevice::Text);
+    if (!saveFile.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
+        return ito::RetVal(ito::retError, 0, tr("could not open file %1 for writing").arg(fileName.fileName()).toLatin1().data());
+    }
 
     QByteArray outBuffer;
     outBuffer.reserve(200);
