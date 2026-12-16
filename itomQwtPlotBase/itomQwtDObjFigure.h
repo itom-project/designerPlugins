@@ -466,6 +466,9 @@ protected:
 
     void addToolbarsAndMenus();
 
+    //! sets the API pointers of this library, see the implementation
+    bool event(QEvent* e) override;
+
     ItomQwtPlot *m_pBaseContent;
 
 private:
