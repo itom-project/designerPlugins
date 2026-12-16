@@ -183,6 +183,24 @@ ItomQwtDObjFigure::~ItomQwtDObjFigure()
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
+bool ItomQwtDObjFigure::event(QEvent* e)
+{
+    if (e->type() == (QEvent::User + 123))
+    {
+        // The event is sent by itom after the API pointers have been passed to this figure.
+        // The inline importItomApi / importItomApiGraph of DESIGNER_PLUGIN_ITOM_API are
+        // instantiated in the library of the derived figure (e.g. itom2dQwtPlot) and only
+        // set the API pointers of that library. This library (itomQwtPlotBase) has its own
+        // copies, which are used e.g. by ItomQwtPlot::plotMarkers. Without symbol
+        // interposition (macOS) they would remain NULL ("Could not plot marker, api is missing").
+        ito::ITOM_API_FUNCS = getApiFunctionBasePtr();
+        ito::ITOM_API_FUNCS_GRAPH = getApiFunctionGraphBasePtr();
+    }
+
+    return ito::AbstractDObjFigure::event(e);
+}
+
+//----------------------------------------------------------------------------------------------------------------------------------
 void ItomQwtDObjFigure::addToolbarsAndMenus()
 {
     if (m_pBaseContent)
