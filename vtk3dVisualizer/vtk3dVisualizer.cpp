@@ -273,6 +273,12 @@ Vtk3dVisualizer::Vtk3dVisualizer(const QString &itomSettingsFile, AbstractFigure
     d->pclCanvas = new QVTKWidget(this);
 #else
     d->pclCanvas = new QVTKOpenGLNativeWidget(this);
+#ifdef __APPLE__
+    // macOS: without a core profile (OpenGL >= 3.2), Qt creates a legacy OpenGL 2.1
+    // context, in which VTK's vertex array objects do not exist (crash in
+    // vtkOpenGLVertexArrayObject::Bind). Set the format of VTK before the widget is shown.
+    d->pclCanvas->setFormat(QVTKOpenGLNativeWidget::defaultFormat());
+#endif
 #endif
     this->setCentralWidget(d->pclCanvas);
 
