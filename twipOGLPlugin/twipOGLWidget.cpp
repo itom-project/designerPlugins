@@ -1392,7 +1392,7 @@ void TwipOGLWidget::DrawAxesOGL(void)
         if (m_pConfigData->m_pitchAng < GL_PI - 0.17 && m_pConfigData->m_pitchAng > -GL_PI + 0.17)
         {
             QString buf;
-            buf.asprintf("%.3g", m_axes.m_axisZ.getMin());
+            buf = QString::asprintf("%.3g", m_axes.m_axisZ.getMin());
             OGLTextOut(buf, ((zaxPos.at<float>(0, 0) + align * ticklen) / 2.0 + 0.5) * width(),
                 ((zaxPos.at<float>(1, 0) + align * ticklen) / -2.0 + 0.5) * height(), alignrt, alignrt,
                 QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
@@ -1404,7 +1404,7 @@ void TwipOGLWidget::DrawAxesOGL(void)
         if (m_pConfigData->m_pitchAng < -0.17 || m_pConfigData->m_pitchAng > 0.17)
         {
             QString buf;
-            buf.asprintf("%.3g", m_axes.m_axisZ.getMax());
+            buf = QString::asprintf("%.3g", m_axes.m_axisZ.getMax());
             OGLTextOut(buf, ((zaxPos.at<float>(0, 0) + align * ticklen) / 2.0 + 0.5) * width(),
                 ((zaxPos.at<float>(1, 0) + align * ticklen) / -2.0 + 0.5) * height(), alignrt, alignrt,
                 QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
@@ -1458,14 +1458,14 @@ void TwipOGLWidget::DrawAxesOGL(void)
     char aligntbx = xaxPos0.at<float>(1, 0) - xaxPos2.at<float>(1, 0) > 0 ? 1 : 0;
 
     QString buf;
-    buf.asprintf("%.3g", m_axes.m_axisX.getMin());
+    buf = QString::asprintf("%.3g", m_axes.m_axisX.getMin());
     if ((m_pConfigData->m_yawAng < -GL_PI / 2.0 -0.08 || m_pConfigData->m_yawAng > -GL_PI / 2.0 + 0.08)
         && (m_pConfigData->m_pitchAng < -GL_PI / 2.0 - 0.08 || m_pConfigData->m_pitchAng > -GL_PI / 2.0 + 0.08))
         OGLTextOut(buf, ((xaxPos0.at<float>(0, 0)) / 2.0 + 0.5) * width(),
             ((xaxPos0.at<float>(1, 0)) / -2.0 + 0.5) * height(), alignrlx, aligntbx,
             QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
 
-    buf.asprintf("%.3g", m_axes.m_axisX.getMax());
+    buf = QString::asprintf("%.3g", m_axes.m_axisX.getMax());
     if ((m_pConfigData->m_yawAng < -GL_PI / 2.0 -0.08 || m_pConfigData->m_yawAng > -GL_PI / 2.0 + 0.08)
         && (m_pConfigData->m_pitchAng < GL_PI / 2.0 - 0.08 || m_pConfigData->m_pitchAng > GL_PI / 2.0 + 0.08))
         OGLTextOut(buf, ((xaxPos1.at<float>(0, 0)) / 2.0 + 0.5) * width(),
@@ -1510,14 +1510,14 @@ void TwipOGLWidget::DrawAxesOGL(void)
     char alignrly = yaxPos0.at<float>(0, 0) - yaxPos2.at<float>(0, 0) > 0 ? 0 : 1;
     char aligntby = yaxPos0.at<float>(1, 0) - yaxPos2.at<float>(1, 0) > 0 ? 1 : 0;
 
-    buf.asprintf("%.3g", m_axes.m_axisY.getMin());
+    buf = QString::asprintf("%.3g", m_axes.m_axisY.getMin());
     if ((m_pConfigData->m_yawAng < -GL_PI / 2.0 -0.08 || m_pConfigData->m_yawAng > -GL_PI / 2.0 + 0.08)
         && (m_pConfigData->m_pitchAng < -GL_PI / 2.0 - 0.08 || m_pConfigData->m_pitchAng > -GL_PI / 2.0 + 0.08))
         OGLTextOut(buf, ((yaxPos0.at<float>(0, 0)) / 2.0 + 0.5) * width(),
             ((yaxPos0.at<float>(1, 0)) / -2.0 + 0.5) * height(), alignrly, aligntby,
             QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
 
-    buf.asprintf("%.3g", m_axes.m_axisY.getMax());
+    buf = QString::asprintf("%.3g", m_axes.m_axisY.getMax());
     if ((m_pConfigData->m_yawAng < -GL_PI / 2.0 -0.08 || m_pConfigData->m_yawAng > -GL_PI / 2.0 + 0.08)
         && (m_pConfigData->m_pitchAng < GL_PI / 2.0 - 0.08 || m_pConfigData->m_pitchAng > GL_PI / 2.0 + 0.08))
         OGLTextOut(buf, ((yaxPos1.at<float>(0, 0)) / 2.0 + 0.5) * width(),
@@ -1694,19 +1694,19 @@ void TwipOGLWidget::paintGL()
     buf.clear();
     if(m_pConfigData->m_plotAngles)
     {
-        buf.asprintf("Angles:");
+        buf = QString::asprintf("Angles:");
         OGLTextOut(buf, 10, yPos, 0, 0, QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
         yPos += m_axes.m_fontSize;
-        buf.asprintf("P: %.3f", m_pConfigData->m_pitchAng);
+        buf = QString::asprintf("P: %.3f", m_pConfigData->m_pitchAng);
 //        buf.sprintf("P: %.3f", m_pConfigData->m_lightDirPitch);
         OGLTextOut(buf, 10, yPos, 0, 0, QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
         yPos += m_axes.m_fontSize;
-        buf.asprintf("Y: %.3f", m_pConfigData->m_yawAng);
+        buf = QString::asprintf("Y: %.3f", m_pConfigData->m_yawAng);
 //        buf.sprintf("Y: %.3f", m_pConfigData->m_lightDirYaw);
         OGLTextOut(buf, 10, yPos, 0, 0, QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
 
         yPos += m_axes.m_fontSize;
-        buf.asprintf("A: %.3f", m_pConfigData->m_zAmpl);
+        buf = QString::asprintf("A: %.3f", m_pConfigData->m_zAmpl);
         OGLTextOut(buf, 10, yPos, 0, 0, QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
     }
 
@@ -3880,11 +3880,11 @@ void TwipOGLWidget::DrawColorBar(const GLfloat posX, const GLfloat posY, const G
     GLFPTR(glUseProgram)(0);
 
     QString buf;
-    buf.asprintf("%g", zMin);
+    buf = QString::asprintf("%g", zMin);
     OGLTextOut(buf, posX + (centerRight ? dX : 0.0) , posY + dY, centerRight, 0, QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
 
     buf.clear();
-    buf.asprintf("%g", zMax);
+    buf = QString::asprintf("%g", zMax);
     OGLTextOut(buf, posX + (centerRight ? dX : 0.0), posY, centerRight, 1, QString::fromStdString(m_axes.getFontName()), m_axes.getFontSize(), m_axes.getFontColor());
 
     buf.clear();
