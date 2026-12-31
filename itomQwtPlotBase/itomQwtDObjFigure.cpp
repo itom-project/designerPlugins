@@ -153,14 +153,19 @@ void ItomQwtDObjFigure::construct()
 	addToolbox(d->m_pObjectInfoDock, "object info", Qt::RightDockWidgetArea);
     addToolbox(d->m_pCameraParamEditorDock, "camera parameters", Qt::LeftDockWidgetArea);
 
-	if (getPropertyDockWidget())
+	// floating toolboxes (plot in an user interface, see AbstractFigure::addToolbox) must not
+	// be tabified: Qt 6 would group them in a floating window and show the hidden toolboxes.
+	if (!d->m_pMarkerDock->isFloating())
 	{
-		tabifyDockWidget(d->m_pMarkerDock, getPropertyDockWidget());
-	}
+		if (getPropertyDockWidget())
+		{
+			tabifyDockWidget(d->m_pMarkerDock, getPropertyDockWidget());
+		}
 
-	tabifyDockWidget(d->m_pPickerDock, d->m_pMarkerDock);
-	tabifyDockWidget(d->m_pShapesDock, d->m_pPickerDock);
-	tabifyDockWidget(d->m_pObjectInfoDock, d->m_pShapesDock);
+		tabifyDockWidget(d->m_pPickerDock, d->m_pMarkerDock);
+		tabifyDockWidget(d->m_pShapesDock, d->m_pPickerDock);
+		tabifyDockWidget(d->m_pObjectInfoDock, d->m_pShapesDock);
+	}
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
